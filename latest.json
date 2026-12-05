@@ -1,46 +1,46 @@
 {
- "version": "1.0.9",
- "notes": "회원가입: GMC와 같은 아이디로 처음 한 번 가입, SM님 승인 후 사용 (그 뒤 자동 로그인)",
+ "version": "1.0.10",
+ "notes": "관리자/팀원 화면 나눔(관리자: 빨간 머리띠·가입자 승인), 머리띠에 [업데이트 확인] 버튼",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.9/app/gui.py",
-   "sha256": "c173e51cbfad13e54101a3f4608913c85e542a7162ba2d63fe05427e1ecd9168",
-   "size": 50913
+   "url": "files/1.0.10/app/gui.py",
+   "sha256": "1dee0ccedb3c86c83d809e12a5375e183bd100608228d93d47b6ce0b8d23127d",
+   "size": 57092
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.9/app/autofill.py",
+   "url": "files/1.0.10/app/autofill.py",
    "sha256": "499a1b7a453a05747e7922937269c6cdbbd7bedb0184176fac89e3f70be2b586",
    "size": 52356
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.9/app/xlsx_cells.py",
+   "url": "files/1.0.10/app/xlsx_cells.py",
    "sha256": "de9ce6dc4779cfe1383d069c0caf85583007f37617801193feccd0227f651978",
    "size": 20336
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.9/app/updater.py",
+   "url": "files/1.0.10/app/updater.py",
    "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
    "size": 8185
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.9/app/version.py",
-   "sha256": "23e277b7bb5585601452c5fa960f40257f66acecfd8dcbb2a76f615552610d24",
-   "size": 84
+   "url": "files/1.0.10/app/version.py",
+   "sha256": "8fd135a01342d733927adf95c12b716bd7a870dbb242ce21b7cc2f501e05d5af",
+   "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.9/매핑사전.xlsx",
+   "url": "files/1.0.10/매핑사전.xlsx",
    "sha256": "1c6da7bfe22165e8602230ab9a3ba4bba970830d0965e40d15e9f15df7a9bfa9",
    "size": 18152
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.9/기본양식.xlsx",
+   "url": "files/1.0.10/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,13 +88,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.9/app/account.py",
-   "sha256": "02bfcdb5ac5dbb1b05af86c646c59d979e575bd458eaa55c3e7b4f7d58b813f3",
-   "size": 17316
+   "url": "files/1.0.10/app/account.py",
+   "sha256": "2967ad51c4da481e2176c5ae023934170c0c2da631e651514cc2155334617321",
+   "size": 29245
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.9/app/server_config.json",
+   "url": "files/1.0.10/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }

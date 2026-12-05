@@ -1,0 +1,660 @@
+"""회원가입·로그인 — GMC와 같은 승인 명단(중앙 서버)을 쓴다. (SM님 2026-12-05)
+
+* 처음 한 번: GMC와 같은 아이디·실명·비밀번호로 가입 → 서버에 '승인 대기'로 등록
+  → SM님이 GMC 관리 화면(가입자 관리)에서 승인하면 사용. GMC에서 이미 승인된 아이디면 바로 사용.
+* 다음부터: 이 PC에 기억해 둔 아이디로 자동 로그인, 켤 때마다 서버에서 승인·차단 상태 확인.
+* 서버에 못 닿으면(인터넷 끊김 등) 막지 않는다 (GMC와 같은 원칙).
+* SM님 PC(GMC 관리자 설정 파일이 있는 PC)는 서버 확인 없이 사용 (자기 잠금 방지).
+
+서버로 가는 것: 아이디 해시·아이디·실명뿐. 고객 자료·분석 내용은 절대 보내지 않는다.
+비밀번호는 이 PC에만 PBKDF2 해시로 저장한다 (원문 저장 안 함, 서버에 안 보냄).
+"""
+import hashlib
+import hmac
+import json
+import os
+import re
+import subprocess
+import threading
+import time
+from datetime import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(HERE, "server_config.json")     # url + anon_key (GMC와 같은 공개용 키)
+SALT = "GMC-ROSTER-v1:"        # GMC access_server.py와 같아야 같은 아이디 = 같은 승인
+USER_RE = re.compile(r"^[A-Za-z0-9_.\-]{3,32}$")       # GMC 아이디 규칙과 같음
+ITERATIONS = 200_000
+CURL = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "curl.exe")
+VALID = ("pending", "approved", "revoked", "unknown")
+WATCH_SECONDS = 600            # 쓰는 중에도 10분마다 승인 상태 다시 확인
+
+APP_NAME = "보장분석 자동 기입"
+
+
+# ---------- 이 PC에 저장 ----------
+def data_dir():
+    d = os.environ.get("BOJANG_ACCOUNT_DIR")       # 검사용
+    if not d:
+        d = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "보장분석자동기입")
+    return d
+
+
+def account_path():
+    return os.path.join(data_dir(), "account.json")
+
+
+def load_local():
+    try:
+        with open(account_path(), encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) and d.get("username") else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_local(d):
+    os.makedirs(data_dir(), exist_ok=True)
+    tmp = account_path() + ".part"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, account_path())
+
+
+def hash_password(pw):
+    salt = os.urandom(16)
+    return salt.hex() + ":" + hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), salt, ITERATIONS).hex()
+
+
+def verify_password(pw, stored):
+    try:
+        s, d = stored.split(":", 1)
+        got = hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), bytes.fromhex(s), ITERATIONS).hex()
+        return hmac.compare_digest(got, d)
+    except Exception:   # noqa: BLE001
+        return False
+
+
+# ---------- 서버 ----------
+def id_hash(username):
+    return hashlib.sha256((SALT + (username or "").strip().lower()).encode("utf-8")).hexdigest()
+
+
+def admin_config_path():
+    return os.path.join(os.environ.get("LOCALAPPDATA", ""), "GMC", "admin_config.json")
+
+
+def is_admin_pc():
+    """SM님 PC: GMC 관리자 설정 파일이 있으면 관리자 → 서버 확인 없이 사용."""
+    return os.path.isfile(admin_config_path())
+
+
+def admin_config():
+    """관리자 설정 {url, service_role_key}. 관리자 PC가 아니거나 내용이 맞지 않으면 None.
+    이 키는 서버 전체 권한이라 SM님 PC에만 있다 — 화면·기록에 절대 쓰지 않는다."""
+    try:
+        with open(admin_config_path(), encoding="utf-8-sig") as f:
+            cfg = json.load(f)
+        if cfg.get("url") and cfg.get("service_role_key"):
+            return cfg
+    except (OSError, ValueError, AttributeError):
+        pass
+    return None
+
+
+def is_admin():
+    """관리자 화면(빨간 머리띠·가입자 관리)을 보여 줄지."""
+    return admin_config() is not None
+
+
+def load_config(path=None):
+    try:
+        with open(path or CONFIG_PATH, encoding="utf-8-sig") as f:
+            cfg = json.load(f)
+        if cfg.get("url") and cfg.get("anon_key"):
+            return cfg
+    except (OSError, ValueError, AttributeError):
+        pass
+    return None
+
+
+def _rpc(cfg, fn, payload):
+    """Supabase RPC. 성공하면 결과, 실패(인터넷·서버)면 None."""
+    url = cfg["url"].rstrip("/") + "/rest/v1/rpc/" + fn
+    key = cfg["anon_key"]
+    try:
+        out = subprocess.run(
+            [CURL, "-fsS", "-X", "POST", url, "-H", "apikey: " + key, "-H", "Authorization: Bearer " + key,
+             "-H", "Content-Type: application/json", "--data-binary", "@-", "--max-time", "6"],
+            input=json.dumps(payload).encode("utf-8"), capture_output=True, timeout=10,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except Exception:   # noqa: BLE001
+        return None
+    if out.returncode != 0:
+        return None
+    txt = out.stdout.decode("utf-8", "replace").strip()
+    if not txt:
+        return None
+    try:
+        return json.loads(txt)
+    except ValueError:
+        return txt.strip('"') or None
+
+
+def server_status(username, display="", register=False, cfg=None):
+    """'approved'|'pending'|'revoked'|'unknown', 서버에 못 닿으면 None.
+    register=True면 처음 보는 아이디를 '승인 대기'로 등록하고 실명을 함께 보낸다(GMC 가입자 관리에 이름이 뜸)."""
+    cfg = cfg if cfg is not None else load_config()
+    if not cfg:
+        return None
+    if register:
+        r = _rpc(cfg, "gmc_request_access", {"p_id_hash": id_hash(username), "p_username": username,
+                                             "p_display": display or ""})
+    else:
+        r = _rpc(cfg, "gmc_check_status", {"p_id_hash": id_hash(username)})
+    return r if r in VALID else None
+
+
+def decide(username, display="", cfg=None):
+    """켤 때 판정: 'ok' | 'pending' | 'revoked'. 서버 없음·끊김·관리자 PC = 'ok'."""
+    if is_admin_pc():
+        return "ok"
+    st = server_status(username, display, register=False, cfg=cfg)
+    if st == "unknown":           # 서버 명단에 없음(삭제됨 등) → 다시 승인 대기로 신청
+        st = server_status(username, display, register=True, cfg=cfg)
+    if st == "revoked":
+        return "revoked"
+    if st in ("pending", "unknown"):
+        return "pending"
+    return "ok"                   # approved 또는 서버에 못 닿음
+
+
+# ---------- 관리자: 가입자 관리 (GMC 가입자 관리와 같은 명단) ----------
+STATUS_NAME = {"pending": "승인 대기", "approved": "사용 중", "revoked": "차단됨"}
+
+
+def _admin_req(cfg, method, path, payload=None):
+    """관리자 키로 gmc_access 표를 직접 읽고 고친다. 실패하면 RuntimeError."""
+    key = cfg["service_role_key"]
+    args = [CURL, "-fsS", "-X", method, cfg["url"].rstrip("/") + "/rest/v1/" + path,
+            "-H", "apikey: " + key, "-H", "Authorization: Bearer " + key,
+            "-H", "Content-Type: application/json", "-H", "Prefer: return=representation", "--max-time", "8"]
+    inp = None
+    if payload is not None:
+        inp = json.dumps(payload).encode("utf-8")
+        args += ["--data-binary", "@-"]
+    try:
+        out = subprocess.run(args, input=inp, capture_output=True, timeout=12,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except Exception as e:   # noqa: BLE001
+        raise RuntimeError("서버에 연결하지 못했습니다") from e
+    if out.returncode != 0:
+        raise RuntimeError("서버에 연결하지 못했습니다 (번호 %d)" % out.returncode)
+    txt = out.stdout.decode("utf-8", "replace").strip()
+    return json.loads(txt) if txt else []
+
+
+def admin_list(cfg=None):
+    """전체 가입자 [{username, display, status, id_hash, requested_at}] — 승인 대기 먼저, 최근 신청 먼저."""
+    cfg = cfg or admin_config()
+    if not cfg:
+        raise RuntimeError("관리자 PC가 아닙니다")
+    rows = _admin_req(cfg, "GET", "gmc_access?select=username,display,status,id_hash,requested_at&order=requested_at")
+    rows = sorted((r for r in rows if isinstance(r, dict)), key=lambda r: r.get("requested_at") or "", reverse=True)
+    order = {"pending": 0, "approved": 1, "revoked": 2}
+    return sorted(rows, key=lambda r: order.get(r.get("status"), 3))
+
+
+def admin_set_status(id_hash_val, status, cfg=None):
+    if status not in STATUS_NAME:
+        raise ValueError("bad status: " + str(status))
+    if not re.fullmatch(r"[0-9a-f]{64}", id_hash_val or ""):
+        raise ValueError("bad id_hash")
+    cfg = cfg or admin_config()
+    if not cfg:
+        raise RuntimeError("관리자 PC가 아닙니다")
+    return _admin_req(cfg, "PATCH", "gmc_access?id_hash=eq." + id_hash_val, {"status": status})
+
+
+def admin_pending_count(cfg=None):
+    """승인 대기 인원. 서버에 못 닿으면 None."""
+    cfg = cfg or admin_config()
+    if not cfg:
+        return None
+    try:
+        return len(_admin_req(cfg, "GET", "gmc_access?status=eq.pending&select=id_hash"))
+    except (RuntimeError, ValueError):
+        return None
+
+
+def check_input(username, realname, pw, pw2):
+    """가입 입력 확인. 문제가 있으면 쉬운 말 한 줄, 없으면 None."""
+    username = (username or "").strip()
+    if not USER_RE.match(username):
+        return "아이디는 GMC와 같은 아이디로, 영문·숫자 3~32자로 적어 주세요."
+    if len((realname or "").strip()) < 2:
+        return "이름(실명)을 적어 주세요. SM님이 누구인지 알아보고 승인합니다."
+    if len(pw or "") < 4:
+        return "비밀번호를 4자 이상 적어 주세요."
+    if pw != pw2:
+        return "비밀번호 확인이 다릅니다."
+    return None
+
+
+def signup(username, realname, pw, cfg=None):
+    """이 PC에 계정을 저장하고 서버에 신청한다. 돌려주는 값은 decide()와 같음."""
+    username, realname = username.strip(), realname.strip()
+    save_local({"username": username, "realname": realname, "password": hash_password(pw),
+                "remember": True, "created": datetime.now().strftime("%Y-%m-%d %H:%M")})
+    if is_admin_pc():
+        return "ok"
+    st = server_status(username, realname, register=True, cfg=cfg)
+    if st == "revoked":
+        return "revoked"
+    if st in ("pending", "unknown"):
+        return "pending"
+    return "ok"
+
+
+# ---------- 쓰는 중 다시 확인 ----------
+_state = {"result": "ok", "user": None}
+
+
+def blocked():
+    """쓰는 중 차단되었으면 안내 글, 아니면 None. (분석표 만들기 누를 때 확인)"""
+    r = _state["result"]
+    if r == "revoked":
+        return "사용이 중지된 아이디입니다. SM님께 문의해 주세요."
+    if r == "pending":
+        return "아직 SM님 승인 전입니다. 승인되면 다시 켜 주세요."
+    return None
+
+
+def start_watch(acct):
+    """켜 둔 동안 10분마다 승인 상태를 뒤에서 확인한다 (화면을 막지 않음)."""
+    _state["user"] = acct
+
+    def loop():
+        while True:
+            time.sleep(WATCH_SECONDS)
+            try:
+                _state["result"] = decide(acct["username"], acct.get("realname", ""))
+            except Exception:   # noqa: BLE001
+                pass
+    threading.Thread(target=loop, daemon=True).start()
+
+
+# ---------- 화면 ----------
+def gate(ui):
+    """프로그램 창을 열기 전에 부른다. 써도 되면 True, 닫아야 하면 False.
+    ui = gui 모듈 (색·글꼴·RoundButton·Card를 같이 씀)."""
+    acct = load_local()
+    if acct and acct.get("remember", True):
+        import wx
+        with wx.BusyCursor():
+            r = decide(acct["username"], acct.get("realname", ""))
+        if r == "ok":
+            _state["result"] = "ok"
+            start_watch(acct)
+            return True
+        dlg = AccountDialog(ui, mode=r, acct=acct)
+    else:
+        dlg = AccountDialog(ui, mode="signup")
+    ok = dlg.ShowModal() == 5100
+    dlg.Destroy()
+    if ok:
+        start_watch(load_local() or {})
+    return ok
+
+
+def _dialog_class():
+    import wx
+
+    class _AccountDialog(wx.Dialog):
+        OK_CODE = 5100
+
+        def __init__(self, ui, mode, acct=None):
+            super().__init__(None, title=APP_NAME, style=wx.DEFAULT_DIALOG_STYLE)
+            self.ui, self.acct = ui, acct
+            C, F = ui.C, ui.F
+            if os.path.exists(getattr(ui, "ICON_PATH", "")):
+                try:
+                    self.SetIcons(wx.IconBundle(ui.ICON_PATH, wx.BITMAP_TYPE_ICO))
+                except Exception:   # noqa: BLE001
+                    pass
+            if hasattr(ui, "tint_titlebar"):
+                try:
+                    ui.tint_titlebar(self)
+                except Exception:   # noqa: BLE001
+                    pass
+            root = wx.Panel(self)
+            root.SetBackgroundColour(C(ui.BG))
+            D = self.FromDIP
+
+            # 남색 머리
+            hp = wx.Panel(root)
+            hp.SetBackgroundColour(C(ui.NAVY))
+            self.h_title = wx.StaticText(hp, label="")
+            self.h_title.SetFont(F(15, heavy=True))
+            self.h_title.SetForegroundColour(C(ui.WHITE))
+            self.h_sub = wx.StaticText(hp, label="")
+            self.h_sub.SetFont(F(10))
+            self.h_sub.SetForegroundColour(C("#c9d4ea"))
+            hs = wx.BoxSizer(wx.VERTICAL)
+            hs.Add(self.h_title, 0)
+            hs.Add(self.h_sub, 0, wx.TOP, D(4))
+            hpad = wx.BoxSizer(wx.VERTICAL)
+            hpad.Add(hs, 0, wx.ALL, D(20))
+            hp.SetSizer(hpad)
+
+            # 가입 카드
+            self.card = ui.Card(root)
+            cs = wx.BoxSizer(wx.VERTICAL)
+            self.f_user = self._field(cs, "아이디", "GMC와 같은 아이디")
+            self.f_name = self._field(cs, "이름 (실명)", "예: 홍길동")
+            self.f_pw = self._field(cs, "비밀번호", "4자 이상", wx.TE_PASSWORD)
+            self.f_pw2 = self._field(cs, "비밀번호 확인", "한 번 더", wx.TE_PASSWORD)
+            self.err = wx.StaticText(self.card, label="")
+            self.err.SetFont(F(10, True))
+            self.err.SetForegroundColour(C(ui.RED))
+            cs.Add(self.err, 0, wx.BOTTOM, D(6))
+            self.go = ui.RoundButton(self.card, "가입하고 시작", "primary", height=48, font=F(12, heavy=True))
+            self.go.Bind(wx.EVT_BUTTON, self.on_signup)
+            cs.Add(self.go, 0, wx.EXPAND)
+            cp = wx.BoxSizer(wx.VERTICAL)
+            cp.Add(cs, 1, wx.EXPAND | wx.ALL, D(18))
+            self.card.SetSizer(cp)
+            self.f_pw2.Bind(wx.EVT_TEXT_ENTER, self.on_signup)
+            for a, b in ((self.f_user, self.f_name), (self.f_name, self.f_pw), (self.f_pw, self.f_pw2)):
+                a.Bind(wx.EVT_TEXT_ENTER, lambda e, b=b: b.SetFocus())
+
+            # 승인 대기·차단 카드
+            self.wait = ui.Card(root)
+            ws = wx.BoxSizer(wx.VERTICAL)
+            self.w_msg = wx.StaticText(self.wait, label="")
+            self.w_msg.SetFont(F(11))
+            self.w_msg.SetForegroundColour(C(ui.INK))
+            ws.Add(self.w_msg, 0, wx.EXPAND | wx.BOTTOM, D(14))
+            row = wx.BoxSizer(wx.HORIZONTAL)
+            self.retry = ui.RoundButton(self.wait, "승인됐는지 다시 확인", "primary", height=44, font=F(11, True))
+            self.retry.Bind(wx.EVT_BUTTON, self.on_retry)
+            close = ui.RoundButton(self.wait, "닫기", "outline", height=44, font=F(11, True))
+            close.Bind(wx.EVT_BUTTON, lambda e: self.EndModal(wx.ID_CANCEL))
+            row.Add(self.retry, 1, wx.RIGHT, D(10))
+            row.Add(close, 0)
+            ws.Add(row, 0, wx.EXPAND)
+            wp = wx.BoxSizer(wx.VERTICAL)
+            wp.Add(ws, 1, wx.EXPAND | wx.ALL, D(18))
+            self.wait.SetSizer(wp)
+
+            body = wx.BoxSizer(wx.VERTICAL)
+            body.Add(self.card, 0, wx.EXPAND)
+            body.Add(self.wait, 0, wx.EXPAND)
+            rs = wx.BoxSizer(wx.VERTICAL)
+            rs.Add(hp, 0, wx.EXPAND)
+            rs.Add(body, 0, wx.EXPAND | wx.ALL, D(20))
+            rs.SetMinSize(D(wx.Size(460, -1)))     # 세 화면 모두 같은 너비
+            root.SetSizer(rs)
+            self.root = root
+            self.Bind(wx.EVT_CHAR_HOOK, self.on_key)
+            self.show(mode)
+
+        def _field(self, sizer, label, hint, style=0):
+            import wx
+            ui, D = self.ui, self.FromDIP
+            t = wx.StaticText(self.card, label=label)
+            t.SetFont(ui.F(10, True))
+            t.SetForegroundColour(ui.C(ui.INK))
+            c = wx.TextCtrl(self.card, style=wx.TE_PROCESS_ENTER | style)
+            c.SetFont(ui.F(11.5))
+            c.SetHint(hint)
+            sizer.Add(t, 0, wx.BOTTOM, D(5))
+            sizer.Add(c, 0, wx.EXPAND | wx.BOTTOM, D(12))
+            return c
+
+        def on_key(self, e):
+            import wx
+            if e.GetKeyCode() == wx.WXK_ESCAPE:
+                self.EndModal(wx.ID_CANCEL)
+            else:
+                e.Skip()
+
+        def show(self, mode):
+            import wx
+            self.mode = mode
+            signup_mode = mode == "signup"
+            self.card.Show(signup_mode)
+            self.wait.Show(not signup_mode)
+            name = (self.acct or {}).get("realname") or (self.acct or {}).get("username", "")
+            if signup_mode:
+                self.h_title.SetLabel("처음 한 번 가입")
+                self.h_sub.SetLabel("GMC와 같은 아이디로 가입하면 SM님 승인 후 바로 쓸 수 있어요")
+            elif mode == "revoked":
+                self.h_title.SetLabel("사용이 중지된 아이디")
+                self.h_sub.SetLabel(f"{name}님")
+                self.w_msg.SetLabel("이 아이디는 SM님이 사용을 중지했습니다.\n계속 쓰셔야 하면 SM님께 문의해 주세요.")
+                self.w_msg.SetForegroundColour(self.ui.C(self.ui.RED))
+                self.retry.Hide()
+            else:
+                self.h_title.SetLabel("SM님 승인 기다리는 중")
+                self.h_sub.SetLabel(f"{name}님 가입 신청이 접수되었습니다")
+                self.w_msg.SetLabel("SM님이 GMC 관리 화면에서 승인하면 바로 쓸 수 있어요.\n"
+                                    "승인 소식을 들으면 아래 [승인됐는지 다시 확인]을 누르거나 프로그램을 다시 켜 주세요.")
+                self.w_msg.SetForegroundColour(self.ui.C(self.ui.INK))
+                self.retry.Show()
+            self.w_msg.Wrap(self.FromDIP(400))
+            self.root.Layout()
+            self.root.GetSizer().Fit(self)
+            self.CentreOnScreen()
+            if signup_mode:
+                wx.CallAfter(self.f_user.SetFocus)
+
+        def on_signup(self, _):
+            import wx
+            vals = (self.f_user.GetValue(), self.f_name.GetValue(), self.f_pw.GetValue(), self.f_pw2.GetValue())
+            msg = check_input(*vals)
+            if msg:
+                self.err.SetLabel(msg)
+                self.err.Wrap(self.FromDIP(400))
+                self.root.Layout()
+                self.root.GetSizer().Fit(self)
+                return
+            self.err.SetLabel("")
+            self.go.set_label("서버에 신청하는 중…")
+            self.go.set_on(False)
+            self.go.Update()
+            with wx.BusyCursor():
+                r = signup(vals[0], vals[1], vals[2])
+            self.go.set_label("가입하고 시작")
+            self.go.set_on(True)
+            self.acct = load_local()
+            if r == "ok":
+                return self.EndModal(self.OK_CODE)
+            self.show(r)
+
+        def on_retry(self, _):
+            import wx
+            self.retry.set_label("확인하는 중…")
+            self.retry.set_on(False)
+            self.retry.Update()
+            with wx.BusyCursor():
+                r = decide(self.acct["username"], self.acct.get("realname", ""))
+            self.retry.set_label("승인됐는지 다시 확인")
+            self.retry.set_on(True)
+            if r == "ok":
+                return self.EndModal(self.OK_CODE)
+            self.show(r)
+
+    return _AccountDialog
+
+
+def AccountDialog(ui, mode, acct=None):
+    return _dialog_class()(ui, mode, acct)
+
+
+def _admin_dialog_class():
+    import wx
+    import wx.lib.scrolledpanel as scrolled
+
+    class _AdminDialog(wx.Dialog):
+        """관리자 전용: 가입 신청 승인·차단. 명단은 GMC 가입자 관리와 같다 (어느 쪽에서 바꿔도 같이 적용)."""
+
+        def __init__(self, ui, parent=None):
+            super().__init__(parent, title="가입자 관리 · " + APP_NAME,
+                             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+            self.ui = ui
+            C, F, D = ui.C, ui.F, self.FromDIP
+            self.changed = False
+            if os.path.exists(getattr(ui, "ICON_PATH", "")):
+                try:
+                    self.SetIcons(wx.IconBundle(ui.ICON_PATH, wx.BITMAP_TYPE_ICO))
+                except Exception:   # noqa: BLE001
+                    pass
+            try:
+                ui.tint_titlebar(self, ui.ADMIN_DARK)
+            except Exception:   # noqa: BLE001
+                pass
+            root = wx.Panel(self)
+            root.SetBackgroundColour(C(ui.BG))
+
+            hp = wx.Panel(root)
+            hp.SetBackgroundColour(C(ui.ADMIN_RED))
+            t = wx.StaticText(hp, label="가입자 관리")
+            t.SetFont(F(15, heavy=True))
+            t.SetForegroundColour(C(ui.WHITE))
+            self.h_sub = wx.StaticText(hp, label="불러오는 중…")
+            self.h_sub.SetFont(F(10))
+            self.h_sub.SetForegroundColour(C("#f3d9de"))
+            self.reload_btn = ui.RoundButton(hp, "새로고침", "ghost", height=36, font=F(10, True), padx=14)
+            self.reload_btn.Bind(wx.EVT_BUTTON, lambda e: self.load())
+            col = wx.BoxSizer(wx.VERTICAL)
+            col.Add(t, 0)
+            col.Add(self.h_sub, 0, wx.TOP, D(4))
+            hrow = wx.BoxSizer(wx.HORIZONTAL)
+            hrow.Add(col, 1, wx.ALIGN_CENTER_VERTICAL)
+            hrow.Add(self.reload_btn, 0, wx.ALIGN_CENTER_VERTICAL)
+            hpad = wx.BoxSizer(wx.VERTICAL)
+            hpad.Add(hrow, 0, wx.EXPAND | wx.ALL, D(20))
+            hp.SetSizer(hpad)
+
+            note = wx.StaticText(root, label="GMC와 같은 명단입니다. 여기서 승인·차단하면 GMC에도 똑같이 적용됩니다.")
+            note.SetFont(F(10))
+            note.SetForegroundColour(C(ui.SUB))
+
+            self.list = scrolled.ScrolledPanel(root, style=wx.TAB_TRAVERSAL)
+            self.list.SetBackgroundColour(C(ui.BG))
+            self.ls = wx.BoxSizer(wx.VERTICAL)
+            self.list.SetSizer(self.ls)
+
+            close = ui.RoundButton(root, "닫기", "outline", height=42, font=F(11, True))
+            close.Bind(wx.EVT_BUTTON, lambda e: self.EndModal(wx.ID_OK))
+
+            rs = wx.BoxSizer(wx.VERTICAL)
+            rs.Add(hp, 0, wx.EXPAND)
+            rs.Add(note, 0, wx.LEFT | wx.RIGHT | wx.TOP, D(20))
+            rs.Add(self.list, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, D(12))
+            rs.Add(close, 0, wx.ALIGN_RIGHT | wx.ALL, D(16))
+            root.SetSizer(rs)
+            self.root = root
+            self.SetSize(D(wx.Size(600, 640)))
+            self.SetMinSize(D(wx.Size(520, 420)))
+            self.CentreOnParent() if parent else self.CentreOnScreen()
+            self.Bind(wx.EVT_CHAR_HOOK, lambda e: self.EndModal(wx.ID_OK)
+                      if e.GetKeyCode() == wx.WXK_ESCAPE else e.Skip())
+            wx.CallAfter(self.load)
+            wx.CallAfter(self.list.SetFocus)
+
+        def load(self):
+            import wx
+            with wx.BusyCursor():
+                try:
+                    rows, err = admin_list(), None
+                except Exception as e:   # noqa: BLE001
+                    rows, err = [], str(e) or "서버에 연결하지 못했습니다"
+            self.show_rows(rows, err)
+
+        def show_rows(self, rows, err=None):
+            import wx
+            ui, C, F, D = self.ui, self.ui.C, self.ui.F, self.FromDIP
+            self.list.Freeze()
+            self.ls.Clear(delete_windows=True)
+            if err:
+                self.h_sub.SetLabel("명단을 불러오지 못했습니다")
+                m = wx.StaticText(self.list, label=f"{err}\n인터넷 연결을 확인하고 [새로고침]을 눌러 주세요.")
+                m.SetFont(F(11))
+                m.SetForegroundColour(C(ui.RED))
+                self.ls.Add(m, 0, wx.ALL, D(8))
+            else:
+                n_wait = sum(1 for r in rows if r.get("status") == "pending")
+                self.h_sub.SetLabel(f"전체 {len(rows)}명 · 승인 대기 {n_wait}명")
+                if not rows:
+                    m = wx.StaticText(self.list, label="아직 가입한 사람이 없습니다.")
+                    m.SetFont(F(11))
+                    m.SetForegroundColour(C(ui.SUB))
+                    self.ls.Add(m, 0, wx.ALL, D(8))
+                for r in rows:
+                    self.ls.Add(self._row(r), 0, wx.EXPAND | wx.BOTTOM | wx.RIGHT, D(8))   # 오른쪽 = 스크롤 막대 자리
+            self.list.SetupScrolling(scroll_x=False, scrollToTop=False)
+            self.list.Layout()
+            self.list.Thaw()
+            self.root.Layout()
+
+        def _row(self, r):
+            import wx
+            ui, C, F, D = self.ui, self.ui.C, self.ui.F, self.FromDIP
+            st = r.get("status")
+            card = ui.Card(self.list, fill=("#fffaf0" if st == "pending" else ui.WHITE),
+                           border=("#f0d9a8" if st == "pending" else ui.LINE))
+            name = wx.StaticText(card, label=(r.get("display") or "(이름 없음)"))
+            name.SetFont(F(12, True))
+            name.SetForegroundColour(C(ui.INK))
+            when = (r.get("requested_at") or "")[:10]
+            sub = wx.StaticText(card, label=f"아이디 {r.get('username') or '-'}" + (f" · 신청 {when}" if when else ""))
+            sub.SetFont(F(10))
+            sub.SetForegroundColour(C(ui.SUB))
+            col = wx.BoxSizer(wx.VERTICAL)
+            col.Add(name, 0)
+            col.Add(sub, 0, wx.TOP, D(3))
+            bg, fg = {"pending": (ui.AMBER_BG, ui.AMBER), "approved": (ui.OK_BG, ui.OK),
+                      "revoked": (ui.RED_BG, ui.RED)}.get(st, (ui.BG, ui.SUB))
+            chip = ui.RoundButton(card, "", "pill", height=30, font=F(10, True), padx=12)
+            chip.set_pill(STATUS_NAME.get(st, st or "?"), bg, fg, None)
+            chip.Enable(False)
+            chip.SetCursor(wx.Cursor(wx.CURSOR_ARROW))
+            row = wx.BoxSizer(wx.HORIZONTAL)
+            row.Add(col, 1, wx.ALIGN_CENTER_VERTICAL)
+            row.Add(chip, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, D(10))
+            if st != "approved":
+                b = ui.RoundButton(card, "다시 승인" if st == "revoked" else "승인", "primary",
+                                   height=36, font=F(10.5, True), padx=14)
+                b.Bind(wx.EVT_BUTTON, lambda e, r=r: self.set_status(r, "approved"))
+                row.Add(b, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, D(6))
+            if st != "revoked":
+                b = ui.RoundButton(card, "차단", "outline", height=36, font=F(10.5, True), padx=14)
+                b.Bind(wx.EVT_BUTTON, lambda e, r=r: self.set_status(r, "revoked"))
+                row.Add(b, 0, wx.ALIGN_CENTER_VERTICAL)
+            pad = wx.BoxSizer(wx.VERTICAL)
+            pad.Add(row, 0, wx.EXPAND | wx.ALL, D(14))
+            card.SetSizer(pad)
+            return card
+
+        def set_status(self, r, status):
+            import wx
+            who = r.get("display") or r.get("username") or ""
+            if status == "revoked" and wx.MessageBox(
+                    f"{who}님 사용을 중지할까요?\nGMC와 보장분석 둘 다 막힙니다(켜 둔 프로그램은 10분 안에).",
+                    "차단", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION, self) != wx.YES:
+                return
+            try:
+                with wx.BusyCursor():
+                    admin_set_status(r.get("id_hash", ""), status)
+                self.changed = True
+            except Exception as e:   # noqa: BLE001
+                wx.MessageBox(f"바꾸지 못했습니다: {e}\n잠시 뒤 다시 해 주세요.", "가입자 관리",
+                              wx.OK | wx.ICON_WARNING, self)
+            self.load()
+
+    return _AdminDialog
+
+
+def AdminDialog(ui, parent=None):
+    return _admin_dialog_class()(ui, parent)

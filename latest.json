@@ -1,46 +1,46 @@
 {
- "version": "1.0.3",
- "notes": "한화 엑셀이 OneDrive(바탕화면 등)에 있으면 결과를 C:\\보장분석_결과에 저장합니다. 고객 자료가 인터넷에 올라가지 않게 하기 위해서입니다.",
+ "version": "1.0.4",
+ "notes": "회사·상품명·가입일·납만기 빈칸 없애기, 분석표 제목에 고객 이름·생년월일",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.3/app/gui.py",
-   "sha256": "daeed0da976aa2991c6a6963e26ec780dc4e326404b2bb90ff9a7a9eb74b65c9",
-   "size": 14440
+   "url": "files/1.0.4/app/gui.py",
+   "sha256": "d3bf684fa9e8d6c01d2a973ce49b5021d1d8435c5f6bbba9766fdcff20fd0fbf",
+   "size": 14910
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.3/app/autofill.py",
-   "sha256": "52dd58994a823c95edef4e6e4ee510a47cecde2754e02181e338cd769308147d",
-   "size": 33294
+   "url": "files/1.0.4/app/autofill.py",
+   "sha256": "5cb83755cd466a55d0789efe27000c25edc8d6f2054dfd898c8a0752c700627d",
+   "size": 37634
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.3/app/xlsx_cells.py",
+   "url": "files/1.0.4/app/xlsx_cells.py",
    "sha256": "f20687ce47cbf4a7c755d5eedc2308a8830a9e04ed19374d2278626937cbc7f3",
    "size": 16083
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.3/app/updater.py",
+   "url": "files/1.0.4/app/updater.py",
    "sha256": "f561dcc3aaa57088061fff428281efc7760b475635aa14643ead07d3da9641cb",
    "size": 4500
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.3/app/version.py",
-   "sha256": "b17707397d3f501ae6eab8403a5351c1007423ec04924b150eded8bc41eebade",
+   "url": "files/1.0.4/app/version.py",
+   "sha256": "fd7393bf2d917119c1b1dc911c361abaad9439b0c4a73bcc44db9ac6069dd4ea",
    "size": 82
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.3/매핑사전.xlsx",
+   "url": "files/1.0.4/매핑사전.xlsx",
    "sha256": "ae3f193d490c3978d266d115b59028a82301fee63e1e41c7c9c555db853b2503",
    "size": 15772
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.3/기본양식.xlsx",
+   "url": "files/1.0.4/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }

@@ -1,0 +1,748 @@
+"""보장분석 자동 기입 프로그램 (프로토타입 v0)
+
+사용법:
+  python autofill.py 입력.xls 빈분석표.xlsx --birth 720315 [--rules 매핑사전.xlsx] [--out 결과.xlsx]
+
+입력 엑셀의 '정액', '실손' 탭을 읽어 분석표 '비교분석표' 시트의 '비교분석 전 보장' 영역을 채운다.
+매핑사전에 없는 보장명은 추측해서 넣지 않고 검토리포트에 올린다.
+"""
+import argparse
+import os
+import re
+import sys
+import unicodedata
+from collections import OrderedDict, defaultdict
+from datetime import date
+
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Alignment
+
+from xlsx_cells import Workbook, num_to_col, col_to_num, split_ref
+
+SHEET = "비교분석표"
+TODAY = date.today()
+# 담보명에 종이 적힌 1~5종 수술: 예) 질병수술(1-5종)(3종)(갱신형)담보
+GRADE_IN_NAME = re.compile(r"(질병|상해)수술\(1-5종\)\(([1-5])종\)")
+# 자동으로 넣는 담보 상태. 그 밖(실효·만기·해지·납입면제 등)은 넣지 않고 검토로 올린다.
+ACTIVE_STATUS = {"정상", ""}
+# 일부 양식 버전에만 있는 줄. 양식에 없으면 검토로 올리지 않고 건너뛴다(요약에 표시).
+OPTIONAL_ROWS = {"부정맥", "특정순환계질환치료비"}
+COMPANY_ALIAS = {"동부화재": "DB손해", "LIG손해보험": "KB손해"}
+
+
+# ------------------------------------------------------------------ 입력 읽기
+def read_table(path, sheet_name):
+    """입력 엑셀 시트를 '머리글: 값' 사전 목록으로 읽는다 (.xls/.xlsx 모두)."""
+    if path.lower().endswith(".xls"):
+        import xlrd
+        sh = xlrd.open_workbook(path).sheet_by_name(sheet_name)
+        rows = [sh.row_values(r) for r in range(sh.nrows)]
+    else:
+        ws = openpyxl.load_workbook(path, data_only=True)[sheet_name]
+        rows = [[c if c is not None else "" for c in r] for r in ws.iter_rows(values_only=True)]
+    # 머리글 행 = '회사명'이 들어 있는 첫 행
+    hi = next(i for i, r in enumerate(rows) if any(str(c).replace(" ", "").startswith("회사명") for c in r))
+    head = [re.sub(r"\s|↑|↓", "", str(c)) for c in rows[hi]]
+    out = []
+    for n, r in enumerate(rows[hi + 1:], start=hi + 2):
+        if not any(str(c).strip() for c in r):
+            continue
+        cells = [str(c).replace(" ", "") for c in r]
+        if any(c.startswith("회사명") or c == "순번" for c in cells):
+            break   # 같은 시트 아래에 다른 표(예: 실손 표)가 이어 붙은 경우 여기서 멈춤
+        d = {h: (str(v).strip() if not isinstance(v, float) else v) for h, v in zip(head, r) if h}
+        d["_행"] = n
+        d["_시트"] = sheet_name
+        out.append(d)
+    return out
+
+
+def num(v):
+    if isinstance(v, (int, float)):
+        return v
+    s = str(v).replace(",", "").strip()
+    return float(s) if re.fullmatch(r"-?\d+(\.\d+)?", s) else None
+
+
+def normalize_jeong(rows):
+    """한화 정액 탭의 두 가지 내보내기 형식을 같은 모양으로 맞춘다.
+    - 회사명·상품명이 계약 첫 줄에만 있고 아래는 빈칸인 형식 → 위 줄 값으로 채움
+    - '납입기간(년)'+'납입주기' 로 나뉜 형식 → '20년(월납)' 모양으로 합침
+    - '납입보험료' → '보험료(원)'"""
+    prev = {}
+    for r in rows:
+        for k in ("회사명", "상품명"):
+            if not str(r.get(k, "")).strip() and prev.get(k):
+                r[k] = prev[k]
+        # 상품명이 새로 시작되면 회사명이 빈칸이어도 위 회사로 본다 (같은 회사의 다음 계약)
+        prev = {k: r.get(k, "") for k in ("회사명", "상품명")}
+        if "납입기간" not in r and "납입기간(년)" in r:
+            years, cycle = str(r.get("납입기간(년)", "")).strip(), str(r.get("납입주기", "")).strip()
+            if years.replace(".0", "").isdigit():
+                years = str(int(float(years)))
+            if "일시" in cycle:
+                r["납입기간"] = "0년(일시납)"
+            elif "종신" in years:
+                r["납입기간"] = f"종신년({cycle})"
+            elif years:
+                r["납입기간"] = f"{years}년({cycle})"
+        if "보험료(원)" not in r and "납입보험료" in r:
+            r["보험료(원)"] = r["납입보험료"]
+    return rows
+
+
+# ------------------------------------------------------------------ 규칙 읽기
+def load_rules(path):
+    wb = openpyxl.load_workbook(path, data_only=True)
+    def rows(name):
+        ws = wb[name]
+        head = [c.value for c in ws[1]]
+        return [dict(zip(head, [("" if v is None else v) for v in r]))
+                for r in ws.iter_rows(min_row=2, values_only=True) if any(v not in (None, "") for v in r)]
+    products = {}
+    for r in rows("상품사전"):
+        ratios = [r.get(f"{i}종 비율") for i in range(1, 6)]
+        products[str(r["상품명(원문)"]).strip()] = {
+            "표시명": str(r.get("표시명(비우면 자동)") or "").strip(),
+            "분류": str(r.get("분류(비우면 자동)") or "").strip(),
+            "비율": [float(x) for x in ratios] if all(x not in ("", None) for x in ratios) else None,
+        }
+    hier = [(str(r["넓은 칸"]).strip(), str(r["비울 좁은 칸"]).strip())
+            for r in rows("상위우선")] if "상위우선" in wb.sheetnames else []
+    return rows("정액규칙"), rows("실손규칙"), products, hier
+
+
+# ------------------------------------------------------------------ 계약 정보
+def company_name(name):
+    """분석표 표기: 동부화재→DB손해, KB손보→KB손해"""
+    name = str(name).strip()
+    if name in COMPANY_ALIAS:
+        return COMPANY_ALIAS[name]
+    # 같은 회사가 탭마다 'NH농협손해보험'·'NH농협손보'처럼 다르게 적혀도 한 표기로 (분석표 표기 = '…손해')
+    return re.sub(r"(손보|손해보험)$", "손해", name)
+
+
+def contract_key(company, product):
+    """같은 계약 판단: 회사 + 상품명(띄어쓰기·전각/반각 무시).
+    가입일은 쓰지 않는다: 나중에 붙인 특약(예: 배상책임)은 가입일이 달라도 같은 계약이기 때문.
+    대신 가입일이 다른 줄이 섞이면 검토로 올린다.
+    정액 탭은 '여성CI보험(두번보장형)', 실손 탭은 '여성ＣＩ보험（두번보장형）'처럼 전각으로 오는 일이 있어
+    NFKC로 맞춘다 (안 맞추면 한 계약이 두 열로 쪼개짐)."""
+    return company_name(company), re.sub(r"\s", "", unicodedata.normalize("NFKC", str(product)))
+
+
+def _core(product):
+    """상품명 핵심: 무배당 표시·괄호 내용·띄어쓰기를 뺀 것."""
+    s = unicodedata.normalize("NFKC", str(product))
+    s = re.sub(r"\([^)]*\)", "", s)
+    s = re.sub(r"무배당|^무\)", "", s)
+    return re.sub(r"\s", "", s)
+
+
+def same_contract(contracts, key, row):
+    """실손 탭 상품명이 정액 탭과 조금 다르게 오는 경우(예: '(무)사랑&굿프라이스통합' ↔
+    '무배당 사랑&굿프라이스통합보험 70세형', 뒤에 '(기본형,표준체)'가 붙은 것) 같은 계약을 찾는다.
+    같은 회사 + 같은 가입일 + 핵심 이름이 한쪽이 다른 쪽의 앞부분일 때만, 후보가 하나일 때만 합친다."""
+    start = str(row.get("보험시기", ""))[:10]
+    a = _core(row.get("상품명", ""))
+    if not a or not start:
+        return None
+    hits = [k for k, c in contracts.items()
+            if k[0] == key[0] and str(c["시기"])[:10] == start and _core(c["상품"])
+            and (_core(c["상품"]).startswith(a) or a.startswith(_core(c["상품"])))]
+    return hits[0] if len(hits) == 1 else None
+
+
+def paid_up(start, years):
+    try:
+        y, m, d = (int(x) for x in str(start)[:10].split("-"))
+        end = date(y + years, m, min(d, 28))
+        return end <= TODAY
+    except ValueError:
+        return False
+
+
+def sector(company):
+    return "생명" if "생명" in company else "손해"
+
+
+def half(s):
+    """전각 글자(（ＡＩＡ）２ 등)만 반각으로. 로마 숫자 Ⅱ·Ⅲ은 상품명 표기 그대로 둔다 (NFKC는 Ⅲ→III로 바꿈)."""
+    return "".join(chr(ord(ch) - 0xFEE0) if 0xFF01 <= ord(ch) <= 0xFF5E else " " if ch == "　" else ch
+                   for ch in str(s))
+
+
+def short_name(name, company):
+    s = half(name)   # 전각 괄호·영문·숫자 → 반각 (그래야 괄호 빼기가 먹음)
+    s = re.sub(r"\(무\)|무\)|무배당", "", s)
+    base = re.sub(r"(생명|화재|손해보험|손해|손보|해상)$", "", company)
+    for token in (company, base):
+        if token:
+            s = s.replace(token, "")
+    s = re.sub(r"(건강|간편|운전자|종합|상해|어린이|실손의료|암)보험\s+", "", s)
+    s = re.sub(r"\([^)]*(\)|$)", "", s)   # 괄호(닫히지 않은 괄호 포함)
+    s = re.sub(r"\[[^\]]*\]", "", s)
+    s = re.sub(r"\s*\d+(종|형)\s*$", "", s)
+    s = re.sub(r"\s*\d\d(0[1-9]|1[0-2])\s*$", "", s)  # 끝의 판매시기 코드 YYMM(예: 2404)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def pay_period(text):
+    """'30년(월납)' → (30, False), '0년(일시납)' → (0, True)"""
+    m = re.match(r"(\d+)년", str(text))
+    lump = "일시납" in str(text)
+    return (int(m.group(1)) if m else None), lump
+
+
+def insurance_age(birth, start):
+    """보험나이: 만 나이에서 마지막 생일 뒤 6개월이 지났으면 1살 더한다."""
+    d = date.fromisoformat(start)
+    age = d.year - birth.year - ((d.month, d.day) < (birth.month, birth.day))
+    last = birth.replace(year=birth.year + age)
+    m = last.month + 6
+    half = date(last.year + (m - 1) // 12, (m - 1) % 12 + 1, min(last.day, 28))
+    return age + (1 if d >= half else 0)
+
+
+def maturity_text(start, end, pay_text, birth, review, label):
+    if str(pay_text).startswith("종신"):
+        return "전기납"
+    years, lump = pay_period(pay_text)
+    lifelong = str(end).startswith("9999")
+    if lifelong:
+        mat = "종신"
+    else:
+        span = int(str(end)[:4]) - int(str(start)[:4])
+        if years is not None and span == years:
+            mat = f"{span}년"
+        elif lump and span <= 5:
+            # 일시납 단기 계약(단체상해 1년 등)은 나이가 아니라 기간으로 (전엔 '33세'처럼 적었음)
+            mat = f"{span}년"
+        elif birth:
+            mat = f"{insurance_age(birth, str(start)[:10]) + span}세"
+        else:
+            mat = f"{span}년"
+            review.append((label, "납만기", "생년월일이 없어 만기를 '년'으로 적음", ""))
+    if lump:
+        return mat
+    if years is None:
+        review.append((label, "납만기", f"납입기간을 읽지 못함: {pay_text}", ""))
+        return mat
+    if mat == f"{years}년":
+        return f"{years}년/{years}년"
+    return f"{years}년/{mat}"
+
+
+# ------------------------------------------------------------------ 규칙 적용
+def match_jeongaek(rules, row, sect):
+    name = str(row.get("보장명", "")).strip()
+    damb = str(row.get("담보명", ""))
+    for i, r in enumerate(rules):
+        if str(r["보장명"]).strip() != name:
+            continue
+        if r["업권(생명/손해, 비우면 전체)"] and r["업권(생명/손해, 비우면 전체)"] != sect:
+            continue
+        inc = str(r["담보명에 포함"]).strip()
+        exc = str(r["담보명에 미포함"]).strip()
+        if inc and inc.replace(" ", "") not in damb.replace(" ", ""):
+            continue
+        if exc and exc.replace(" ", "") in damb.replace(" ", ""):
+            continue
+        return i + 2, r
+    return None, None
+
+
+def match_silson(rules, row):
+    content, kind, typ = str(row.get("보장내용", "")), str(row.get("담보특성", "")), str(row.get("보험종목명", ""))
+    for i, r in enumerate(rules):
+        a, b, c = (str(r["보장내용에 포함"]).strip(), str(r["담보특성에 포함"]).strip(), str(r["보험종목에 포함"]).strip())
+        sp = lambda x: x.replace(" ", "")
+        if a and sp(a) not in sp(content):
+            continue
+        if b and sp(b) not in sp(kind):
+            continue
+        if c and sp(c) not in sp(typ):
+            continue
+        return i + 2, r
+    return None, None
+
+
+def premium_text(c):
+    years, lump = pay_period(c["납입"])
+    if lump:
+        return "일시납"
+    if years and paid_up(c["시기"], years):
+        return "납입완료"
+    v = num(c["보험료"])
+    return int(v) if v is not None else ""
+
+
+def read_layout(wb):
+    """분석표에서 '구 분' 글자가 있는 열을 항목 열로 보고 나머지 위치를 계산한다."""
+    cells = wb.read_cells(SHEET)
+    label_col = None
+    for ref, v in cells.items():
+        if str(v).replace(" ", "") == "구분":
+            col, _ = split_ref(ref)
+            if label_col is None or col_to_num(col) < col_to_num(label_col):
+                label_col = col
+    if label_col is None:
+        sys.exit("분석표에서 '구 분' 항목을 찾지 못했습니다.")
+    lc = col_to_num(label_col)
+    label_row = {}
+    for ref, v in cells.items():
+        col, row = split_ref(ref)
+        if col == label_col and v not in (None, ""):
+            label_row.setdefault(str(v).replace(" ", "").strip(), row)
+    need = ["구분", "가입일", "납만기", "보험료합계", "1", "2", "3", "4", "5"]
+    missing = [n for n in need if n not in label_row]
+    if missing:
+        sys.exit(f"분석표에서 항목을 찾지 못했습니다: {missing}")
+    total = lc - 1
+    return {"label_row": label_row, "total_col": num_to_col(total), "grade_col": num_to_col(total - 2),
+            "contract_cols": [num_to_col(i) for i in range(2, total - 2)]}
+
+
+def title_text(text, name, birth):
+    """양식 제목 '"(~님 OOOOOO(생년월일) )" 님을 위한 비교분석표' → '"(홍길동님 720315)" 님을 위한 비교분석표'.
+    사람이 만든 분석표 대부분이 이 모양. 이름이 없으면 '~님', 생년월일이 없으면 'OOOOOO'를 남겨 빈 곳이 보이게 한다."""
+    who = f"{name.strip()}님" if name and name.strip() else "~님"
+    ymd = birth.strftime("%y%m%d") if birth else "OOOOOO"
+    return re.sub(r'"[^"]*"', lambda m: f'"({who} {ymd})"', str(text), count=1)
+
+
+def set_title(wb, name, birth):
+    for ref, v in wb.read_cells(SHEET).items():
+        s = str(v)
+        if "님을 위한" in s and '"' in s:
+            wb.set_value(SHEET, ref, title_text(s, name, birth))
+            return ref
+    return None
+
+
+def run(input_path, template_path, rules_path, out_path, birth, name=""):
+    j_rules, s_rules, products, hier = load_rules(rules_path)
+    jeong = normalize_jeong(read_table(input_path, "정액"))
+    try:
+        sil = read_table(input_path, "실손")
+    except Exception:
+        sil = []
+
+    wb = Workbook(template_path)
+    layout = read_layout(wb)
+    CONTRACT_COLS = layout["contract_cols"]
+    review = []   # (계약, 분석표 칸, 내용, 원문 위치)
+    trace = []    # (원문 위치, 회사, 상품, 담보명, 보장명, 금액, 결과, 분석표 칸, 규칙 행)
+
+    # 1) 계약 목록 (정액 탭 순서대로, 그다음 실손 탭에만 있는 계약)
+    contracts = OrderedDict()
+    for r in jeong:
+        key = contract_key(r["회사명"], r["상품명"])
+        if key not in contracts:
+            contracts[key] = {"회사": company_name(r["회사명"]), "상품": r["상품명"], "시기": r["보험시기"], "종기": r["보험종기"],
+                              "납입": r.get("납입기간", ""), "보험료": r.get("보험료(원)", ""), "rows": [], "silson": []}
+        contracts[key]["rows"].append(r)
+    for r in sil:
+        key = contract_key(r["회사명"], r["상품명"])
+        if key not in contracts:
+            key = same_contract(contracts, key, r) or key
+        _, rule = match_silson(s_rules, r)
+        if key not in contracts:
+            # 자동차보험만 계약 열을 만들지 않는다. 재물·화재(우리집무사고 등)는 사람 분석표에도 계약 열이 있으므로
+            # 담보가 전부 제외라도 계약(회사·상품명·가입일·납만기)은 적는다.
+            if rule and rule["처리"] == "제외" and not rule["분석표 칸"] and "자동차" in str(r.get("보험종목명", "")):
+                won = num(r.get("가입금액"))
+                trace.append((f"실손 {r['_행']}행", r["회사명"], r["상품명"], r.get("보장내용", ""), r.get("담보특성", ""),
+                              round(won / 10000, 2) if won is not None else "", "제외", "", _))
+                continue
+            contracts[key] = {"회사": company_name(r["회사명"]), "상품": r["상품명"], "시기": r["보험시기"], "종기": r["보험종기"],
+                              "납입": "", "보험료": "", "rows": [], "silson": []}
+        contracts[key]["silson"].append(r)
+
+    # 만기가 지난 계약은 분석표에서 뺀다 (사용자 확정). 원문추적에는 제외로 남긴다.
+    for key, c in list(contracts.items()):
+        end = str(c["종기"])[:10]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", end) and not end.startswith("9999") and end < TODAY.isoformat():
+            label = f"{company_name(c['회사'])} {c['상품']}"
+            review.append((label, "-", f"보험 종기({end})가 지나서 분석표에서 뺐습니다", ""))
+            for r in c["rows"]:
+                trace.append((f"정액 {r['_행']}행", c["회사"], c["상품"], r.get("담보명"), r.get("보장명"),
+                              num(r.get("가입금액(만원)")), "제외", "", f"만기 지남({end})"))
+            for r in c["silson"]:
+                won = num(r.get("가입금액"))
+                trace.append((f"실손 {r['_행']}행", c["회사"], c["상품"], r.get("보장내용"), r.get("담보특성"),
+                              round(won / 10000, 2) if won is not None else "", "제외", "", f"만기 지남({end})"))
+            del contracts[key]
+
+    clist = list(contracts.values())
+    if len(clist) > len(CONTRACT_COLS):
+        # 사람이 하던 대로 마지막 계약 칸 뒤에 열을 추가한다 (서식은 마지막 계약 칸을 복사)
+        extra = len(clist) - len(CONTRACT_COLS)
+        last = CONTRACT_COLS[-1]
+        wb.insert_cols(SHEET, num_to_col(col_to_num(last) + 1), extra, style_from=last)
+        layout = read_layout(wb)
+        CONTRACT_COLS = layout["contract_cols"]
+        review_note = f"계약이 {len(clist)}개라 계약 칸 {extra}개를 추가했습니다."
+    else:
+        review_note = ""
+    if len(clist) > len(CONTRACT_COLS):
+        review.append(("전체", "계약 열", f"계약이 {len(clist)}개인데 분석표 계약 칸은 {len(CONTRACT_COLS)}개입니다. "
+                       f"{len(CONTRACT_COLS) + 1}번째 계약부터는 기입하지 않았습니다.", ""))
+
+    # 2) 계약별 값 계산
+    values = defaultdict(dict)   # 칸이름 → {열: 값}
+    header = {}
+    grade_totals = defaultdict(float)
+    for idx, c in enumerate(clist[:len(CONTRACT_COLS)]):
+        col = CONTRACT_COLS[idx]
+        label = f"{c['회사']} {c['상품']}"
+        sect = sector(c["회사"])
+        prod = products.get(c["상품"], {})
+        acc = defaultdict(float)
+        grades = defaultdict(dict)   # 종 → {"질병": 금액, "상해": 금액}
+        alt = defaultdict(float)   # '대체': 전용 담보가 없을 때만 쓰는 값
+        maxv = defaultdict(float)
+        flags = {}
+        for r in c["rows"]:
+            amt = num(r.get("가입금액(만원)"))
+            src = f"정액 {r['_행']}행"
+            st = str(r.get("상태", "")).strip()
+            if st not in ACTIVE_STATUS:
+                review.append((label, "-", f"상태가 '{st}'인 담보라 넣지 않음: {r.get('보장명')} / {r.get('담보명')} / {amt}", src))
+                trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), amt, "검토 필요", "", f"상태 {st}"))
+                continue
+            gm = GRADE_IN_NAME.search(str(r.get("담보명", "")).replace(" ", ""))
+            if gm and amt is not None:
+                kind_, g = gm.group(1), int(gm.group(2))
+                grades[g][kind_] = grades[g].get(kind_, 0) + amt
+                trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), amt, "1~5종",
+                              f"{g}종({kind_})", "담보명의 종 표시"))
+                continue
+            line, rule = match_jeongaek(j_rules, r, sect)
+            if rule is None:
+                review.append((label, "-", f"매핑사전에 없는 보장명: {r.get('보장명')} / 담보명: {r.get('담보명')} / {amt}", src))
+                trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), amt, "검토 필요", "", ""))
+                continue
+            how, target = rule["처리"], rule["분석표 칸"]
+            if how == "제외":
+                trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), amt, "제외", "", line))
+                continue
+            if amt is None:
+                review.append((label, target, f"금액을 읽지 못함: {r.get('가입금액(만원)')}", src))
+                trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), r.get("가입금액(만원)"),
+                              "검토 필요", target, line))
+                continue
+            if how == "합산":
+                acc[target] += amt
+            elif how == "최대":
+                maxv[target] = max(maxv[target], amt)
+            elif how == "Y(금액)":
+                acc[target] += amt
+                flags[target] = "Y(금액)"
+            elif how == "1~5종":
+                ratios = prod.get("비율")
+                if not ratios:
+                    review.append((label, "1~5종 수술", f"상품사전에 1~5종 비율이 없음 (질병종수술 {amt:g})", src))
+                    trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), amt, "검토 필요", target, line))
+                    continue
+                for g, ratio in enumerate(ratios, start=1):
+                    grades[g]["질병"] = grades[g].get("질병", 0) + round(amt * ratio, 2)
+            else:
+                review.append((label, target, f"알 수 없는 처리 방법: {how}", src))
+                continue
+            trace.append((src, c["회사"], c["상품"], r.get("담보명"), r.get("보장명"), amt, how, target, line))
+
+        for r in c["silson"]:
+            line, rule = match_silson(s_rules, r)
+            src = f"실손 {r['_행']}행"
+            amt_won = num(r.get("가입금액"))
+            amt = round(amt_won / 10000, 2) if amt_won is not None else None
+            st = str(r.get("상태", "")).strip()
+            if st not in ACTIVE_STATUS:
+                review.append((label, "-", f"상태가 '{st}'인 실손 담보라 넣지 않음: {r.get('보장내용')} / {amt}만원", src))
+                trace.append((src, c["회사"], c["상품"], r.get("보장내용"), r.get("담보특성"), amt, "검토 필요", "", f"상태 {st}"))
+                continue
+            desc = f"{r.get('보장내용')} / {r.get('담보특성')}"
+            if rule is None:
+                review.append((label, "-", f"실손규칙에 없는 담보: {desc} / {amt}만원", src))
+                trace.append((src, c["회사"], c["상품"], r.get("보장내용"), r.get("담보특성"), amt, "검토 필요", "", ""))
+                continue
+            how, target = rule["처리"], rule["분석표 칸"]
+            if how == "제외":
+                trace.append((src, c["회사"], c["상품"], r.get("보장내용"), r.get("담보특성"), amt, "제외", "", line))
+                continue
+            if how == "합산":
+                acc[target] += amt or 0
+            elif how == "대체":
+                alt[target] += amt or 0
+            elif how == "Y":
+                flags[target] = "Y"
+            trace.append((src, c["회사"], c["상품"], r.get("보장내용"), r.get("담보특성"), amt, how, target, line))
+
+        # 대체: 같은 칸을 합산하는 전용 담보가 있으면 버리고, 없으면 합산으로 쓴다
+        for target, v in alt.items():
+            use = target not in acc
+            if use:
+                acc[target] = v
+            for i, t in enumerate(trace):
+                if t[1:3] == (c["회사"], c["상품"]) and t[6] == "대체" and t[7] == target:
+                    trace[i] = t[:6] + (("합산", target, t[8]) if use else
+                                        ("제외", "", f"{t[8]} (대체: 전용 담보 있음)"))
+
+        # 상위우선: 넓은 칸이 있으면 좁은 칸은 비움 (원문추적에는 제외로 남김)
+        for broad, narrow in hier:
+            if (acc.get(broad) or maxv.get(broad)) and narrow in acc:
+                del acc[narrow]
+                for i, t in enumerate(trace):
+                    if t[1:3] == (c["회사"], c["상품"]) and t[6] == "합산" and t[7] == narrow:
+                        trace[i] = t[:6] + ("제외", "", f"{t[8]} (상위우선: {broad} 있음)")
+
+        for g, kinds in grades.items():
+            values[f"{g}종"][col] = " ".join(f"{kinds[k]:g}({k})" for k in ("질병", "상해") if kinds.get(k))
+            for k, v in kinds.items():
+                grade_totals[(g, k)] += v
+
+        for k, v in acc.items():
+            values[k][col] = f"Y({v:g})" if flags.get(k) == "Y(금액)" else v
+        for k, v in maxv.items():
+            values[k][col] = v
+        for k, v in flags.items():
+            if v == "Y":
+                values[k][col] = "Y"
+
+        # 머리글
+        has_death = any(str(r.get("보장명")) == "질병사망" for r in c["rows"])
+        is_ci = "CI" in c["상품"].upper() or any("CI" in str(r.get("담보명", "")).upper() for r in c["rows"])
+        if prod.get("분류"):
+            kind = prod["분류"]
+        elif "운전자" in c["상품"]:
+            kind = "운전자"
+        elif sect == "생명" and str(c["종기"]).startswith("9999") and has_death and is_ci:
+            kind = "CI종신"
+        elif sect == "생명" and "변액" in c["상품"]:
+            kind = "변액"
+        elif sect == "생명" and "치매" in c["상품"]:
+            kind = "치매"
+        elif sect == "생명" and str(c["종기"]).startswith("9999") and "종신" in c["상품"]:
+            kind = "종신"
+        else:
+            kind = ""
+            review.append((label, "분류", "상품명만으로 분류를 정할 수 없음 → 매핑사전 상품사전에 분류를 적어 주세요", ""))
+        _, lump = pay_period(c["납입"])
+        starts = sorted({str(r.get("보험시기", ""))[:10] for r in c["rows"] + c["silson"]} - {""})
+        if len(starts) > 1:
+            review.append((label, "가입일", f"같은 상품에 가입일이 다른 줄이 있음({', '.join(starts)}). "
+                           "나중에 붙인 특약이면 그대로, 따로 가입한 계약이면 나눠야 합니다", ""))
+        if not str(c["납입"]).strip() and not c["rows"]:
+            pass   # 실손 탭에만 있는 계약(실손의료비·재물 등): 납만기 '1년갱신' (사람 분석표 26건 모두 이 표기)
+        elif not str(c["납입"]).strip():
+            review.append((label, "납만기", "원문에서 납입기간을 찾지 못해 납만기를 비워 둠", ""))
+        if not str(c["보험료"]).strip() and not lump:
+            review.append((label, "보험료합계", "원문에서 보험료를 찾지 못해 비워 둠", ""))
+        if not str(c["회사"]).strip() or not str(c["상품"]).strip():
+            review.append((label, "회사/상품명", "원문에 회사명 또는 상품명이 비어 있음", ""))
+        header[col] = {
+            "회사": c["회사"],
+            "상품명": prod.get("표시명") or short_name(c["상품"], c["회사"]),
+            "분류": f"{sect}({kind})" if kind else "",
+            "가입일": str(c["시기"])[:10],
+            "납만기": (maturity_text(c["시기"], c["종기"], c["납입"], birth, review, label) if c["납입"]
+                     else "1년갱신" if not c["rows"] else ""),
+            "보험료": premium_text(c),
+        }
+        if not header[col]["상품명"]:   # 줄이다가 다 지워지면 원문 이름을 그대로
+            header[col]["상품명"] = half(c["상품"]).strip()
+        # 회사·상품명·가입일·납만기는 빈칸이면 안 된다: 남으면 검토 목록 맨 앞에 올린다
+        for k in ("회사", "상품명", "가입일", "납만기"):
+            if not str(header[col][k]).strip():
+                review.insert(0, (label, k, f"[빈칸] {k}을(를) 채우지 못했습니다. 원문을 보고 직접 적어 주세요", ""))
+
+    # 3) 분석표에 쓰기
+    label_row = layout["label_row"]
+    r_kind = label_row["구분"]
+    rows_hdr = {"회사": r_kind - 2, "상품명": r_kind - 1, "분류": r_kind, "가입일": label_row["가입일"],
+                "납만기": label_row["납만기"], "보험료": label_row["보험료합계"]}
+    grade_row = {g: label_row[str(g)] for g in range(1, 6)}
+    grade_total_row = {g: (grade_row[g] + 1 if g == 1 else grade_row[g]) for g in range(1, 6)}
+
+    written = 0
+    for col, h in header.items():
+        for k, row in rows_hdr.items():
+            wb.set_value(SHEET, f"{col}{row}", h[k])
+    set_title(wb, name, birth)
+    skipped_rows = []
+    for target, percol in values.items():
+        m = re.fullmatch(r"(\d)종", target)
+        if m:
+            row = grade_row[int(m.group(1))]
+        else:
+            row = label_row.get(target.replace(" ", ""))
+            if row is None:
+                if target in OPTIONAL_ROWS:   # 다른 양식 버전에만 있는 줄: 사용자 기준 '줄이 없으면 패스'
+                    skipped_rows.append(target)
+                    continue
+                review.append(("전체", target, "분석표에 이 칸 이름이 없음 (매핑사전의 분석표 칸 이름 확인)", ""))
+                continue
+        for col, v in percol.items():
+            wb.set_value(SHEET, f"{col}{row}", v)
+            written += 1
+            merged = wb.hidden_by_merge(SHEET, f"{col}{row}")
+            if merged:
+                review.append((f"{col}열 계약", target, f"값 {v}을(를) 적었지만 양식의 병합된 칸({merged}) 아래쪽이라 "
+                               "화면에 보이지 않습니다. 양식에서 병합을 풀어 주세요.", ""))
+    # 종별 합계: 질병은 종 합계 첫 칸, 상해는 그 오른쪽 칸 (양식의 '질병','상해' 머리글 아래)
+    for g in range(1, 6):
+        for k, off in (("질병", 0), ("상해", 1)):
+            v = grade_totals.get((g, k))
+            gc = num_to_col(col_to_num(layout["grade_col"]) + off)
+            wb.set_value(SHEET, f"{gc}{grade_total_row[g]}", v if v else None)
+    # Y/N 합계 칸: 하나라도 있으면 Y
+    for name in ["운전자특약", "변호사선임비용", "교통사고처리지원금", "자동차부상치료비", "가족일상배상책임",
+                 "상해실손의료비", "질병실손의료비"]:
+        row = label_row.get(name)
+        if row:
+            wb.set_value(SHEET, f"{layout['total_col']}{row}", "Y" if values.get(name) else "N")
+    wb.recalc()   # 한셀 등에서 다시 계산하지 않아도 합계가 보이도록 결과값을 미리 저장
+    wb.save(out_path)
+
+    # 4) 검증: 정액·실손 원문 모든 행이 기입/제외/검토 중 하나로 처리됐는지
+    total_rows = len(jeong) + len(sil)
+    traced = len(trace)
+    checks = [
+        ("원문 행 수", total_rows),
+        ("처리된 행 수 (기입+제외+검토)", traced),
+        ("누락된 행", total_rows - traced),
+        ("자동 기입 행", sum(1 for t in trace if t[6] not in ("제외", "검토 필요"))),
+        ("규칙상 제외 행", sum(1 for t in trace if t[6] == "제외")),
+        ("검토 필요 항목", len(review)),
+        ("기입한 칸 수", written),
+        ("추가한 계약 칸", review_note or "없음"),
+        ("양식에 줄이 없어 건너뛴 칸", ", ".join(skipped_rows) or "없음"),
+    ]
+    # 칸별 합계 대조: 원문 추적 금액 합 == 기입 값
+    mismatch = []
+    by_cell = defaultdict(float)
+    for t in trace:
+        if t[6] == "합산" and t[7]:
+            key = (t[1], t[2], t[7])
+            by_cell[key] += t[5] or 0
+    for idx, c in enumerate(clist[:len(CONTRACT_COLS)]):
+        col = CONTRACT_COLS[idx]
+        for (co, pr, target), s in by_cell.items():
+            if (co, pr) == (c["회사"], c["상품"]):
+                v = values.get(target, {}).get(col)
+                if isinstance(v, (int, float)) and abs(v - s) > 1e-6:
+                    mismatch.append((col, target, v, s))
+    checks.append(("칸별 합계 불일치", len(mismatch)))
+
+    write_report(out_path, checks, review, trace)
+    return checks, review
+
+
+def write_report(out_path, checks, review, trace):
+    rp = os.path.splitext(out_path)[0] + "_검토리포트.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "요약"
+    ws.append(["검증 항목", "값", "판정"])
+    for k, v in checks:
+        bad = (k in ("누락된 행", "칸별 합계 불일치") and v) or (k == "검토 필요 항목" and v)
+        ws.append([k, v, "확인 필요" if bad else "정상"])
+    ws2 = wb.create_sheet("검토목록")
+    ws2.append(["계약", "분석표 칸", "내용", "원문 위치"])
+    for r in review:
+        ws2.append(list(r))
+    ws3 = wb.create_sheet("원문추적")
+    ws3.append(["원문 위치", "회사", "상품명", "담보명/보장내용", "보장명/담보특성", "금액(만원)", "처리", "분석표 칸", "매핑사전 행"])
+    for t in trace:
+        ws3.append(list(t))
+    for w in wb.worksheets:
+        for c in w[1]:
+            c.font = Font(bold=True, color="FFFFFF")
+            c.fill = PatternFill("solid", fgColor="44546A")
+        for col in w.columns:
+            w.column_dimensions[col[0].column_letter].width = min(60, max(10, max(len(str(c.value or "")) for c in col) * 1.6))
+        w.freeze_panes = "A2"
+    wb.save(rp)
+    return rp
+
+
+def parse_birth(s):
+    if not s:
+        return None
+    s = re.sub(r"\D", "", s)
+    if len(s) == 6:
+        yy = int(s[:2])
+        year = 1900 + yy if yy > date.today().year % 100 else 2000 + yy
+        return date(year, int(s[2:4]), int(s[4:6]))
+    if len(s) == 8:
+        return date(int(s[:4]), int(s[4:6]), int(s[6:8]))
+    raise ValueError("생년월일은 6자리(예: 720315) 또는 8자리로 입력하세요")
+
+
+# ---------- OneDrive 밖에 저장 ----------
+# OneDrive 폴더(바탕화면·문서가 OneDrive로 연결된 경우 포함)의 파일은 인터넷(클라우드)에 올라간다.
+# 고객 결과 파일이 올라가지 않도록, 원본이 OneDrive 안이면 결과를 아래 폴더에 저장한다.
+SAFE_DIRS = (r"C:\보장분석_결과", os.path.join(os.path.expanduser("~"), "보장분석_결과"))
+
+
+def _norm(p):
+    return os.path.normcase(os.path.abspath(p)).rstrip("\\/") + os.sep
+
+
+def in_onedrive(path, env=None):
+    """path가 OneDrive 동기화 폴더 안이면 True."""
+    env = os.environ if env is None else env
+    p = _norm(path)
+    for key in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
+        root = env.get(key)
+        if root and p.startswith(_norm(root)):
+            return True
+    # 환경 변수가 없을 때: 경로 중간에 'OneDrive' 또는 'OneDrive - 회사이름' 폴더가 있으면 OneDrive로 본다
+    parts = os.path.normcase(os.path.abspath(path)).replace("/", "\\").split("\\")
+    return any(x == "onedrive" or x.startswith("onedrive - ") for x in parts[:-1])
+
+
+def safe_dir(dirs=SAFE_DIRS):
+    """OneDrive 밖 결과 폴더를 만들어 돌려준다. 만들 수 없으면 OSError."""
+    last = None
+    for d in dirs:
+        try:
+            os.makedirs(d, exist_ok=True)
+            if not in_onedrive(os.path.join(d, "x")):
+                return d
+        except OSError as e:
+            last = e
+    raise OSError(f"OneDrive 밖 결과 폴더를 만들 수 없습니다: {last}")
+
+
+def result_dir(src, dirs=SAFE_DIRS):
+    """(결과 폴더, OneDrive라서 옮겼는지). 원본이 OneDrive 밖이면 원본과 같은 폴더."""
+    if in_onedrive(src):
+        return safe_dir(dirs), True
+    return os.path.dirname(os.path.abspath(src)), False
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("input")
+    ap.add_argument("template")
+    ap.add_argument("--birth", default="")
+    ap.add_argument("--name", default="", help="고객 이름 (분석표 제목 칸에만 들어감)")
+    ap.add_argument("--rules", default=os.path.join(here, "매핑사전.xlsx"))
+    ap.add_argument("--out", default="")
+    a = ap.parse_args()
+    if a.out:
+        out = a.out
+    else:
+        folder, moved = result_dir(a.input)
+        out = os.path.join(folder, os.path.splitext(os.path.basename(a.input))[0] + "_분석표.xlsx")
+        if moved:
+            print("[주의] 원본이 OneDrive 안에 있어 결과를 OneDrive 밖에 저장합니다:", folder)
+    checks, review = run(a.input, a.template, a.rules, out, parse_birth(a.birth), a.name)
+    print("결과:", out)
+    for k, v in checks:
+        print(f"  {k}: {v}")
+    for r in review:
+        print("  [검토]", " | ".join(str(x) for x in r))

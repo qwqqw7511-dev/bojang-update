@@ -1,46 +1,46 @@
 {
- "version": "1.0.12",
- "notes": "전분석 승인을 GMC와 따로, 다른 엑셀을 넣으면 안내, 1~5종·사망·실손·진단·깁스 기입 보완",
+ "version": "1.0.13",
+ "notes": "생명보험 재해사망이 있는 분석표에 잘못 뜨던 빨간 [주의]와 통합암 '누락된 행 -1' 고침",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.12/app/gui.py",
+   "url": "files/1.0.13/app/gui.py",
    "sha256": "298f6030c8ba8da899af88352020de64426a48aad34c111fc01abc0f668111c7",
    "size": 61720
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.12/app/autofill.py",
-   "sha256": "42a9ab920dfd15070b96637e18807af0b3c139639a03ba672905fe8ef2dc7f49",
-   "size": 62933
+   "url": "files/1.0.13/app/autofill.py",
+   "sha256": "c5e823fc574fd5080ab6cc2d388292594f57431448288c99e83f99b5ab43b338",
+   "size": 64208
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.12/app/xlsx_cells.py",
+   "url": "files/1.0.13/app/xlsx_cells.py",
    "sha256": "de9ce6dc4779cfe1383d069c0caf85583007f37617801193feccd0227f651978",
    "size": 20336
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.12/app/updater.py",
+   "url": "files/1.0.13/app/updater.py",
    "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
    "size": 8185
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.12/app/version.py",
-   "sha256": "743cf789c87ac88e3df01f2da92e750021062caeafeefe20febae817d7de32a8",
+   "url": "files/1.0.13/app/version.py",
+   "sha256": "b94358965891e446d44905a2379f4d1ff5d2b4fe893de1f71be0a0739bcbd7ce",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.12/매핑사전.xlsx",
+   "url": "files/1.0.13/매핑사전.xlsx",
    "sha256": "0ae1990a050355daa360003ce354fb11736b7dbc2916aee3bccfeb802f20b4ac",
    "size": 19038
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.12/기본양식.xlsx",
+   "url": "files/1.0.13/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,13 +88,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.12/app/account.py",
+   "url": "files/1.0.13/app/account.py",
    "sha256": "b48297364fbca63a4b7d98df3e908ab527d51d22763653c3c41551eaf530b41b",
    "size": 32978
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.12/app/server_config.json",
+   "url": "files/1.0.13/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }

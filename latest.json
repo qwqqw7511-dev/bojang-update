@@ -1,46 +1,46 @@
 {
- "version": "1.0.6",
- "notes": "사람 분석표처럼: 뇌졸중·급성심근경색 함께, 표적항암은 표적항암약물만, 실손 의료비·다빈치·응급실·분류 보완",
+ "version": "1.0.7",
+ "notes": "1.0.6과 같은 내용 (화면 파일이 잘못 들어간 것 바로잡음)",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.6/app/gui.py",
-   "sha256": "7ce519d9d57c8ef7bd45a1a3fd09e742b0ce391e76a4c6c68dec9e75663da9b5",
-   "size": 44734
+   "url": "files/1.0.7/app/gui.py",
+   "sha256": "d3bf684fa9e8d6c01d2a973ce49b5021d1d8435c5f6bbba9766fdcff20fd0fbf",
+   "size": 14910
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.6/app/autofill.py",
+   "url": "files/1.0.7/app/autofill.py",
    "sha256": "2a15cd90ae218fba884187a626f49c69f46e38bc63542f68d67608ed22b8491c",
    "size": 43070
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.6/app/xlsx_cells.py",
+   "url": "files/1.0.7/app/xlsx_cells.py",
    "sha256": "f20687ce47cbf4a7c755d5eedc2308a8830a9e04ed19374d2278626937cbc7f3",
    "size": 16083
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.6/app/updater.py",
+   "url": "files/1.0.7/app/updater.py",
    "sha256": "f561dcc3aaa57088061fff428281efc7760b475635aa14643ead07d3da9641cb",
    "size": 4500
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.6/app/version.py",
-   "sha256": "0093382f74159a2d50738b5767fcdb71835faeacd35ffd71c5b2a19847a23226",
+   "url": "files/1.0.7/app/version.py",
+   "sha256": "c0fbacef41602860f745f197fa4191a9dcb6886116da1572ae41df473bb0b4a8",
    "size": 82
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.6/매핑사전.xlsx",
+   "url": "files/1.0.7/매핑사전.xlsx",
    "sha256": "9e79d1eba72bdb8f391cd1c7dd878591cbbbc0c626e0ab98c36c37183ad9f156",
    "size": 16370
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.6/기본양식.xlsx",
+   "url": "files/1.0.7/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }

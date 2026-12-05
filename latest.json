@@ -1,46 +1,46 @@
 {
- "version": "1.0.8",
- "notes": "새 화면(남색 카드형) + GMC 글꼴 + 프로그램 아이콘 + 업데이트를 묻지 않고 바로 적용, 담보 기준 12가지·종수술 누락 고침, 분석표 글자색(기존 상품 검정·CI만 빨강)",
+ "version": "1.0.9",
+ "notes": "회원가입: GMC와 같은 아이디로 처음 한 번 가입, SM님 승인 후 사용 (그 뒤 자동 로그인)",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.8/app/gui.py",
-   "sha256": "942a712e579ecda2fba9e90db8a6640fe61472e1f9dd38e98b9945a326007f38",
-   "size": 49828
+   "url": "files/1.0.9/app/gui.py",
+   "sha256": "c173e51cbfad13e54101a3f4608913c85e542a7162ba2d63fe05427e1ecd9168",
+   "size": 50913
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.8/app/autofill.py",
+   "url": "files/1.0.9/app/autofill.py",
    "sha256": "499a1b7a453a05747e7922937269c6cdbbd7bedb0184176fac89e3f70be2b586",
    "size": 52356
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.8/app/xlsx_cells.py",
+   "url": "files/1.0.9/app/xlsx_cells.py",
    "sha256": "de9ce6dc4779cfe1383d069c0caf85583007f37617801193feccd0227f651978",
    "size": 20336
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.8/app/updater.py",
-   "sha256": "c3862a20ce421583994b82116f177d22e79f132a35d4112c2b07b9c94a0584ec",
-   "size": 6707
+   "url": "files/1.0.9/app/updater.py",
+   "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
+   "size": 8185
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.8/app/version.py",
-   "sha256": "1cdeb30b43832cdc0fe4e83166becef4ee994615c45dbd9a9f2a8f00d309d540",
+   "url": "files/1.0.9/app/version.py",
+   "sha256": "23e277b7bb5585601452c5fa960f40257f66acecfd8dcbb2a76f615552610d24",
    "size": 84
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.8/매핑사전.xlsx",
+   "url": "files/1.0.9/매핑사전.xlsx",
    "sha256": "1c6da7bfe22165e8602230ab9a3ba4bba970830d0965e40d15e9f15df7a9bfa9",
    "size": 18152
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.8/기본양식.xlsx",
+   "url": "files/1.0.9/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -83,6 +83,20 @@
    "url": "files/assets/icon.ico",
    "sha256": "07bfc871f26fdef44d8f93fff44349b2befdcbda815b1577349ac4b3900ddba4",
    "size": 92988
+  }
+ ],
+ "modules": [
+  {
+   "path": "app/account.py",
+   "url": "files/1.0.9/app/account.py",
+   "sha256": "02bfcdb5ac5dbb1b05af86c646c59d979e575bd458eaa55c3e7b4f7d58b813f3",
+   "size": 17316
+  },
+  {
+   "path": "app/server_config.json",
+   "url": "files/1.0.9/app/server_config.json",
+   "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
+   "size": 236
   }
  ],
  "full": "download/보장분석자동기입.zip"

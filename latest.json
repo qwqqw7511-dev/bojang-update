@@ -1,46 +1,46 @@
 {
- "version": "1.0.4",
- "notes": "회사·상품명·가입일·납만기 빈칸 없애기, 분석표 제목에 고객 이름·생년월일",
+ "version": "1.0.5",
+ "notes": "상품명은 알아볼 수 있는 이름만 남기고 뒤 잡다한 것 빼기",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.4/app/gui.py",
+   "url": "files/1.0.5/app/gui.py",
    "sha256": "d3bf684fa9e8d6c01d2a973ce49b5021d1d8435c5f6bbba9766fdcff20fd0fbf",
    "size": 14910
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.4/app/autofill.py",
-   "sha256": "5cb83755cd466a55d0789efe27000c25edc8d6f2054dfd898c8a0752c700627d",
-   "size": 37634
+   "url": "files/1.0.5/app/autofill.py",
+   "sha256": "6454f9013efafcc76b955f9df9fb0d81c3dfc3a842a3b220bb5aea75b44dbfa6",
+   "size": 40594
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.4/app/xlsx_cells.py",
+   "url": "files/1.0.5/app/xlsx_cells.py",
    "sha256": "f20687ce47cbf4a7c755d5eedc2308a8830a9e04ed19374d2278626937cbc7f3",
    "size": 16083
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.4/app/updater.py",
+   "url": "files/1.0.5/app/updater.py",
    "sha256": "f561dcc3aaa57088061fff428281efc7760b475635aa14643ead07d3da9641cb",
    "size": 4500
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.4/app/version.py",
-   "sha256": "fd7393bf2d917119c1b1dc911c361abaad9439b0c4a73bcc44db9ac6069dd4ea",
+   "url": "files/1.0.5/app/version.py",
+   "sha256": "ea012883a7d9de50044f1264ed1802e2708adce6cf25b720d68eaa3bda4b1b96",
    "size": 82
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.4/매핑사전.xlsx",
+   "url": "files/1.0.5/매핑사전.xlsx",
    "sha256": "ae3f193d490c3978d266d115b59028a82301fee63e1e41c7c9c555db853b2503",
    "size": 15772
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.4/기본양식.xlsx",
+   "url": "files/1.0.5/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }

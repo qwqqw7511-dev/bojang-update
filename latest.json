@@ -1,48 +1,88 @@
 {
- "version": "1.0.7",
- "notes": "1.0.6과 같은 내용 (화면 파일이 잘못 들어간 것 바로잡음)",
+ "version": "1.0.8",
+ "notes": "새 화면(남색 카드형) + GMC 글꼴 + 프로그램 아이콘 + 업데이트를 묻지 않고 바로 적용, 담보 기준 12가지·종수술 누락 고침, 분석표 글자색(기존 상품 검정·CI만 빨강)",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.7/app/gui.py",
-   "sha256": "d3bf684fa9e8d6c01d2a973ce49b5021d1d8435c5f6bbba9766fdcff20fd0fbf",
-   "size": 14910
+   "url": "files/1.0.8/app/gui.py",
+   "sha256": "942a712e579ecda2fba9e90db8a6640fe61472e1f9dd38e98b9945a326007f38",
+   "size": 49828
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.7/app/autofill.py",
-   "sha256": "2a15cd90ae218fba884187a626f49c69f46e38bc63542f68d67608ed22b8491c",
-   "size": 43070
+   "url": "files/1.0.8/app/autofill.py",
+   "sha256": "499a1b7a453a05747e7922937269c6cdbbd7bedb0184176fac89e3f70be2b586",
+   "size": 52356
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.7/app/xlsx_cells.py",
-   "sha256": "f20687ce47cbf4a7c755d5eedc2308a8830a9e04ed19374d2278626937cbc7f3",
-   "size": 16083
+   "url": "files/1.0.8/app/xlsx_cells.py",
+   "sha256": "de9ce6dc4779cfe1383d069c0caf85583007f37617801193feccd0227f651978",
+   "size": 20336
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.7/app/updater.py",
-   "sha256": "f561dcc3aaa57088061fff428281efc7760b475635aa14643ead07d3da9641cb",
-   "size": 4500
+   "url": "files/1.0.8/app/updater.py",
+   "sha256": "c3862a20ce421583994b82116f177d22e79f132a35d4112c2b07b9c94a0584ec",
+   "size": 6707
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.7/app/version.py",
-   "sha256": "c0fbacef41602860f745f197fa4191a9dcb6886116da1572ae41df473bb0b4a8",
-   "size": 82
+   "url": "files/1.0.8/app/version.py",
+   "sha256": "1cdeb30b43832cdc0fe4e83166becef4ee994615c45dbd9a9f2a8f00d309d540",
+   "size": 84
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.7/매핑사전.xlsx",
-   "sha256": "9e79d1eba72bdb8f391cd1c7dd878591cbbbc0c626e0ab98c36c37183ad9f156",
-   "size": 16370
+   "url": "files/1.0.8/매핑사전.xlsx",
+   "sha256": "1c6da7bfe22165e8602230ab9a3ba4bba970830d0965e40d15e9f15df7a9bfa9",
+   "size": 18152
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.7/기본양식.xlsx",
+   "url": "files/1.0.8/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
+  }
+ ],
+ "fonts": [
+  {
+   "path": "app/fonts/Pretendard-Regular.otf",
+   "url": "files/fonts/Pretendard-Regular.otf",
+   "sha256": "3ffbacde6ab8411f1d2db54bb9b1f0b3ee2a738932033722cf0388c06aed1c93",
+   "size": 1574352
+  },
+  {
+   "path": "app/fonts/Pretendard-SemiBold.otf",
+   "url": "files/fonts/Pretendard-SemiBold.otf",
+   "sha256": "c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118",
+   "size": 1583704
+  },
+  {
+   "path": "app/fonts/Pretendard-Bold.otf",
+   "url": "files/fonts/Pretendard-Bold.otf",
+   "sha256": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
+   "size": 1576660
+  },
+  {
+   "path": "app/fonts/Pretendard-ExtraBold.otf",
+   "url": "files/fonts/Pretendard-ExtraBold.otf",
+   "sha256": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd",
+   "size": 1568512
+  },
+  {
+   "path": "app/fonts/OFL.txt",
+   "url": "files/fonts/OFL.txt",
+   "sha256": "4a8e3f92a51de4ca7b18ac2f462abf5fa22c76ec9a2685dda6a0ed95c8715479",
+   "size": 4513
+  }
+ ],
+ "assets": [
+  {
+   "path": "app/icon.ico",
+   "url": "files/assets/icon.ico",
+   "sha256": "07bfc871f26fdef44d8f93fff44349b2befdcbda815b1577349ac4b3900ddba4",
+   "size": 92988
   }
  ],
  "full": "download/보장분석자동기입.zip"

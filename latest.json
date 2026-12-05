@@ -1,46 +1,46 @@
 {
- "version": "1.0.2",
- "notes": "업데이트 확인 결과를 창 아래에 보여 줍니다. 엑셀 파일을 창에 끌어다 놓을 수 있습니다. 매핑사전 메모 칸을 정리했습니다.",
+ "version": "1.0.3",
+ "notes": "한화 엑셀이 OneDrive(바탕화면 등)에 있으면 결과를 C:\\보장분석_결과에 저장합니다. 고객 자료가 인터넷에 올라가지 않게 하기 위해서입니다.",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.2/app/gui.py",
-   "sha256": "94732cdb0209d8a15b38cc55858bc37d8f33943cec03c7d44b5ad2434fb0ba06",
-   "size": 13039
+   "url": "files/1.0.3/app/gui.py",
+   "sha256": "daeed0da976aa2991c6a6963e26ec780dc4e326404b2bb90ff9a7a9eb74b65c9",
+   "size": 14440
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.2/app/autofill.py",
-   "sha256": "e1faa63feaac5b54a39bd687094ece5c138ab0cb25ed3df522504f140b0b2495",
-   "size": 31222
+   "url": "files/1.0.3/app/autofill.py",
+   "sha256": "52dd58994a823c95edef4e6e4ee510a47cecde2754e02181e338cd769308147d",
+   "size": 33294
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.2/app/xlsx_cells.py",
+   "url": "files/1.0.3/app/xlsx_cells.py",
    "sha256": "f20687ce47cbf4a7c755d5eedc2308a8830a9e04ed19374d2278626937cbc7f3",
    "size": 16083
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.2/app/updater.py",
+   "url": "files/1.0.3/app/updater.py",
    "sha256": "f561dcc3aaa57088061fff428281efc7760b475635aa14643ead07d3da9641cb",
    "size": 4500
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.2/app/version.py",
-   "sha256": "dedaf9bd1b84126520fd4470217f5b0ada3cfdbdc67611e7f2df934fbd10cd92",
+   "url": "files/1.0.3/app/version.py",
+   "sha256": "b17707397d3f501ae6eab8403a5351c1007423ec04924b150eded8bc41eebade",
    "size": 82
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.2/매핑사전.xlsx",
+   "url": "files/1.0.3/매핑사전.xlsx",
    "sha256": "ae3f193d490c3978d266d115b59028a82301fee63e1e41c7c9c555db853b2503",
    "size": 15772
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.2/기본양식.xlsx",
+   "url": "files/1.0.3/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }

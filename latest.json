@@ -5,8 +5,8 @@
   {
    "path": "app/gui.py",
    "url": "files/1.0.10/app/gui.py",
-   "sha256": "1dee0ccedb3c86c83d809e12a5375e183bd100608228d93d47b6ce0b8d23127d",
-   "size": 57092
+   "sha256": "24d20e797cc6df14d1da307e879eb0b1de980f2a760fbc4a2a27c18e0a5dd4c5",
+   "size": 57151
   },
   {
    "path": "app/autofill.py",
@@ -89,8 +89,8 @@
   {
    "path": "app/account.py",
    "url": "files/1.0.10/app/account.py",
-   "sha256": "2967ad51c4da481e2176c5ae023934170c0c2da631e651514cc2155334617321",
-   "size": 29245
+   "sha256": "d4b6e57fe3081ef9a84d9f8d46edb83f48b6a6fdf725d2cfb5b52a553ff622d3",
+   "size": 29221
   },
   {
    "path": "app/server_config.json",

@@ -437,7 +437,7 @@ def _dialog_class():
             else:
                 self.h_title.SetLabel("SM님 승인 기다리는 중")
                 self.h_sub.SetLabel(f"{name}님 가입 신청이 접수되었습니다")
-                self.w_msg.SetLabel("SM님이 GMC 관리 화면에서 승인하면 바로 쓸 수 있어요.\n"
+                self.w_msg.SetLabel("SM님이 승인하면 바로 쓸 수 있어요.\n"
                                     "승인 소식을 들으면 아래 [승인됐는지 다시 확인]을 누르거나 프로그램을 다시 켜 주세요.")
                 self.w_msg.SetForegroundColour(self.ui.C(self.ui.INK))
                 self.retry.Show()

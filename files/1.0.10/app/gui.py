@@ -982,6 +982,10 @@ class MainFrame(wx.Frame):
 
     # ----- 분석표 만들기 -----
     def on_go(self, _):
+        acc = self.account or sys.modules.get("account")
+        stop = acc.blocked() if acc is not None else None
+        if stop:                                # 쓰는 중 SM님이 차단·승인 취소한 경우: 무엇보다 먼저 막는다
+            return wx.MessageBox(stop, APP_TITLE, wx.ICON_WARNING)
         src, tpl = self.src_path.strip(), (self.tpl_path or "").strip()
         if not src or not os.path.exists(src):
             return wx.MessageBox("① 한화 보장 엑셀 파일을 넣어 주세요.", APP_TITLE, wx.ICON_WARNING)
@@ -1006,10 +1010,6 @@ class MainFrame(wx.Frame):
         except OSError as e:
             return wx.MessageBox(f"결과를 저장할 폴더를 만들지 못했습니다.\n{e}", APP_TITLE, wx.ICON_ERROR)
         out = free_name(os.path.join(folder, os.path.splitext(os.path.basename(src))[0] + "_분석표.xlsx"))
-
-        stop = sys.modules["account"].blocked() if "account" in sys.modules else None
-        if stop:                                # 쓰는 중 SM님이 차단·승인 취소한 경우
-            return wx.MessageBox(stop, APP_TITLE, wx.ICON_WARNING)
 
         self.reset_result()
         self.go.set_label("만드는 중…")

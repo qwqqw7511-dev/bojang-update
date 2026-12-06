@@ -1,46 +1,46 @@
 {
- "version": "1.0.14",
- "notes": "정상 계약만 기입, 1~5종 수술 칸 정확도 보완(종 번호 읽기·1~3종 분류표 구분), 빠지던 줄은 알림으로, 입력 엑셀 모양 보완",
+ "version": "1.0.15",
+ "notes": "운전자 벌금 Y(대인,대물), 손해 종합 상품 분류, 주계약 실효 계약 빼기, 금액 옆 설명(체증형·N대특정암), 교보 주계약 진단 빼기, 다빈치(갑상선암·전립선암 제외) 넣기",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.14/app/gui.py",
+   "url": "files/1.0.15/app/gui.py",
    "sha256": "298f6030c8ba8da899af88352020de64426a48aad34c111fc01abc0f668111c7",
    "size": 61720
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.14/app/autofill.py",
-   "sha256": "0fd2633b202e0e702391902dc44784d458ad36ff46aeacf7e255ed6442d47af6",
-   "size": 87693
+   "url": "files/1.0.15/app/autofill.py",
+   "sha256": "2c572d4d040284cf124b435acae773556c959decbc8a745050213dfc429ea767",
+   "size": 93229
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.14/app/xlsx_cells.py",
-   "sha256": "de9ce6dc4779cfe1383d069c0caf85583007f37617801193feccd0227f651978",
-   "size": 20336
+   "url": "files/1.0.15/app/xlsx_cells.py",
+   "sha256": "45cc04e5a50bbd1fb9e2e16103220e73dcd29bf64d9ee337734c546d54b1a3cc",
+   "size": 23716
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.14/app/updater.py",
+   "url": "files/1.0.15/app/updater.py",
    "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
    "size": 8185
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.14/app/version.py",
-   "sha256": "00c8f3c92eb30fbe5f26cc761db965e58386c90ad476bdfe2a3139619a93df6a",
+   "url": "files/1.0.15/app/version.py",
+   "sha256": "e1b12dc7f4d6ff6e2e813a448093988f40293507e4dfd53e482e03ac10613782",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.14/매핑사전.xlsx",
-   "sha256": "099f79d0d32cb1ba48da1655ba570ab06268c6a8b88203556a4c4f1268bc04d9",
+   "url": "files/1.0.15/매핑사전.xlsx",
+   "sha256": "fe7b990af7c330de2aa75c9e6d2bd491a767f604cb1f810cd85bd953b4b59d9f",
    "size": 20952
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.14/기본양식.xlsx",
+   "url": "files/1.0.15/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,13 +88,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.14/app/account.py",
+   "url": "files/1.0.15/app/account.py",
    "sha256": "b48297364fbca63a4b7d98df3e908ab527d51d22763653c3c41551eaf530b41b",
    "size": 32978
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.14/app/server_config.json",
+   "url": "files/1.0.15/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }

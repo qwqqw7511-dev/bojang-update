@@ -1,46 +1,46 @@
 {
- "version": "1.0.16",
- "notes": "작은 보완 (분석표 결과는 1.0.15와 같음)",
+ "version": "1.0.17",
+ "notes": "결과 표에 계약 수만큼만 계약 칸이 보이도록 남는 빈 칸을 숨김, 담보 기입 보완 (1~5종 종 번호·금액 표기·소액암 묶음 등)",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.16/app/gui.py",
-   "sha256": "298f6030c8ba8da899af88352020de64426a48aad34c111fc01abc0f668111c7",
-   "size": 61720
+   "url": "files/1.0.17/app/gui.py",
+   "sha256": "f381d0f5474d724227918099246efd3ebe531bf47e7e656cd16f982b08668f5f",
+   "size": 61935
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.16/app/autofill.py",
-   "sha256": "2c572d4d040284cf124b435acae773556c959decbc8a745050213dfc429ea767",
-   "size": 93229
+   "url": "files/1.0.17/app/autofill.py",
+   "sha256": "2bfef74dc827c70f89cad8294e4826e584b94ce49b0dbdb1a710e6e81540b400",
+   "size": 98903
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.16/app/xlsx_cells.py",
-   "sha256": "45cc04e5a50bbd1fb9e2e16103220e73dcd29bf64d9ee337734c546d54b1a3cc",
-   "size": 23716
+   "url": "files/1.0.17/app/xlsx_cells.py",
+   "sha256": "bca68b6c5d53cf1fe378ba53b36e93976a13060bdc8828b1c95b7263c290a448",
+   "size": 25408
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.16/app/updater.py",
+   "url": "files/1.0.17/app/updater.py",
    "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
    "size": 8185
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.16/app/version.py",
-   "sha256": "9b7c05d711fb00d78eba113422c31ca22e939e4de10f96438dff87b0518a32e8",
+   "url": "files/1.0.17/app/version.py",
+   "sha256": "eec73b1b380528afd0da2005ebeaa359fbaa8ac565c21947bbef6c56a23a97d4",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.16/매핑사전.xlsx",
+   "url": "files/1.0.17/매핑사전.xlsx",
    "sha256": "fe7b990af7c330de2aa75c9e6d2bd491a767f604cb1f810cd85bd953b4b59d9f",
    "size": 20952
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.16/기본양식.xlsx",
+   "url": "files/1.0.17/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,13 +88,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.16/app/account.py",
+   "url": "files/1.0.17/app/account.py",
    "sha256": "8c2cf9171924a1f9677696cde7bc98259917b2a7f269e40fbf030b6b6f0de107",
    "size": 34435
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.16/app/server_config.json",
+   "url": "files/1.0.17/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }

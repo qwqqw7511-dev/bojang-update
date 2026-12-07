@@ -1,46 +1,46 @@
 {
- "version": "1.0.18",
- "notes": "실손 의료비가 들어간 계약은 회사·상품명 글자를 파란색으로 표시, 큰 금액 표시와 종 번호 읽기 보완",
+ "version": "1.0.19",
+ "notes": "보안 강화(아이디 하나는 PC 1대, 인터넷 없이 7일까지 사용, 비밀번호 8자 이상), CI 계약의 실손 칸 파란색 표시, 보험나이·납입완료·계약 나누기 등 담보 기입 보완",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.18/app/gui.py",
+   "url": "files/1.0.19/app/gui.py",
    "sha256": "f381d0f5474d724227918099246efd3ebe531bf47e7e656cd16f982b08668f5f",
    "size": 61935
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.18/app/autofill.py",
-   "sha256": "d9b46e29640c3a312a36b8f2000e18dfa7626fe48f0c69fd1568561b20c7df92",
-   "size": 99864
+   "url": "files/1.0.19/app/autofill.py",
+   "sha256": "f5947720b00e944189cf5b9b8947a2e3acc5ef46c8b166f6ca6de05408af744e",
+   "size": 101990
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.18/app/xlsx_cells.py",
+   "url": "files/1.0.19/app/xlsx_cells.py",
    "sha256": "bca68b6c5d53cf1fe378ba53b36e93976a13060bdc8828b1c95b7263c290a448",
    "size": 25408
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.18/app/updater.py",
+   "url": "files/1.0.19/app/updater.py",
    "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
    "size": 8185
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.18/app/version.py",
-   "sha256": "d09fa66a228fd1a88c34abcfb0cc473d18d5b83c4b1304f81070530b73a2dac3",
+   "url": "files/1.0.19/app/version.py",
+   "sha256": "eba5b52adc2377c34a5f0639dbc3ef0ef5e17a91fc25e348c20173129964fb6b",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.18/매핑사전.xlsx",
+   "url": "files/1.0.19/매핑사전.xlsx",
    "sha256": "fe7b990af7c330de2aa75c9e6d2bd491a767f604cb1f810cd85bd953b4b59d9f",
    "size": 20952
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.18/기본양식.xlsx",
+   "url": "files/1.0.19/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,13 +88,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.18/app/account.py",
-   "sha256": "8c2cf9171924a1f9677696cde7bc98259917b2a7f269e40fbf030b6b6f0de107",
-   "size": 34435
+   "url": "files/1.0.19/app/account.py",
+   "sha256": "a89b306a1c0997465b9945e2d77813d8189a06468b397e6998cf442a939a15ef",
+   "size": 43132
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.18/app/server_config.json",
+   "url": "files/1.0.19/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }

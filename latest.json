@@ -1,46 +1,46 @@
 {
- "version": "1.0.19",
- "notes": "보안 강화(아이디 하나는 PC 1대, 인터넷 없이 7일까지 사용, 비밀번호 8자 이상), CI 계약의 실손 칸 파란색 표시, 보험나이·납입완료·계약 나누기 등 담보 기입 보완",
+ "version": "1.0.20",
+ "notes": "보안 강화: 새 PC는 관리자 승인(PC 번호 6자리), 첫 로그인 때 사용 서약, 업데이트 파일 서명 확인, 가입·승인 창에 레브랩 카카오톡 문의 링크",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.19/app/gui.py",
-   "sha256": "f381d0f5474d724227918099246efd3ebe531bf47e7e656cd16f982b08668f5f",
-   "size": 61935
+   "url": "files/1.0.20/app/gui.py",
+   "sha256": "b6c352104902b2ace7b99580d7fffb75201ff1bbdbe8db115c5cc3667b87b389",
+   "size": 54019
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.19/app/autofill.py",
-   "sha256": "f5947720b00e944189cf5b9b8947a2e3acc5ef46c8b166f6ca6de05408af744e",
-   "size": 101990
+   "url": "files/1.0.20/app/autofill.py",
+   "sha256": "14d3ecab18b1aa74e9800f37f211a44f22db044671aac14887e324cf81818c5b",
+   "size": 67790
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.19/app/xlsx_cells.py",
-   "sha256": "bca68b6c5d53cf1fe378ba53b36e93976a13060bdc8828b1c95b7263c290a448",
-   "size": 25408
+   "url": "files/1.0.20/app/xlsx_cells.py",
+   "sha256": "7430856a8d75618cc98921eb9cb3f4742c4a817cf52bde19ecdcf2ae7b3c9508",
+   "size": 23153
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.19/app/updater.py",
-   "sha256": "f7b478b7cb4ff688af91fe710551307db7e21d32a20cd825a16cf188cc1bce14",
-   "size": 8185
+   "url": "files/1.0.20/app/updater.py",
+   "sha256": "f66a6034e1ff760a36bea4d13938b48c0448e65b769bdda721b11b02fac831a3",
+   "size": 9533
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.19/app/version.py",
-   "sha256": "eba5b52adc2377c34a5f0639dbc3ef0ef5e17a91fc25e348c20173129964fb6b",
+   "url": "files/1.0.20/app/version.py",
+   "sha256": "3beddf831001370e9cac2a9a2030237d430117da04f2316807c316979df23661",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.19/매핑사전.xlsx",
+   "url": "files/1.0.20/매핑사전.xlsx",
    "sha256": "fe7b990af7c330de2aa75c9e6d2bd491a767f604cb1f810cd85bd953b4b59d9f",
    "size": 20952
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.19/기본양식.xlsx",
+   "url": "files/1.0.20/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,16 +88,17 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.19/app/account.py",
-   "sha256": "a89b306a1c0997465b9945e2d77813d8189a06468b397e6998cf442a939a15ef",
-   "size": 43132
+   "url": "files/1.0.20/app/account.py",
+   "sha256": "a7b31979f6fce478c7c2c4c17f92077f74b8a8353162faa37be6eebd2a04267f",
+   "size": 45567
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.19/app/server_config.json",
+   "url": "files/1.0.20/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }
  ],
- "full": "download/보장분석자동기입.zip"
+ "full": "download/보장분석자동기입.zip",
+ "sig": "Q+turQr4qx93uymn5O1h1GjIU84hgLA1TUg3XaxxwVjiHi8t5UpJwYcV5PLhSYg7j/Cuh2Yz0NI+8lWRiDPvgg3RFKK4ki5s3mRiJZeaw4tuUA1rZw0Mi2B06KszGDSlGHOxaf04JdgMfibN1tNxTpk25mLzgz02V3lZt9oYJxLZKZj7EzroGB2XID3GMUAdZfhw0IKoKHCFRGtBFbk9S0KBSdqTku3GxUBc8GNN8RmHCwcJI7lc67CjMXbBj64YNGYw3BnFqqqzEX3K4a2g0NW7/Tz6SEXS6Z7xNppDw2SFDIA22Nbjqnafb73+U9ChBrAzjKw58lf9PIXb+Ka5JKC8IOAQ2FAHAbnlNx1iuKy2e6HgzvtVilMnYZPK2FLbUx3s7nWaUDJnVn/FG9AXGSHpx8iTDfwcLalTnHNjIJa+YolO52F58fSSpJrwna7lRdxTSvO/qvibeu0Byv5+WbrcmzuzEEN3bU4/sSwIhXWKwBHBY+NgmjH2b5FxHxSl"
 }

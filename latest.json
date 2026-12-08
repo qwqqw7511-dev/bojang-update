@@ -1,46 +1,46 @@
 {
- "version": "1.0.21",
- "notes": "분석표 모양 고르기(기존 분석표 / 새 디자인), 다빈치 유사암 수술 빼기, 가입일로 나뉜 계약 등 담보 기입 보완",
+ "version": "1.0.22",
+ "notes": "분석표 모양에 '최종 양식' 추가('보장분석표 (전)'만 채움), 양식 미리보기, 양식 바꾸기로 새 디자인·최종 양식 고르기",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.21/app/gui.py",
-   "sha256": "4f812afb55570ab708e3487275d886df1c63030ea368c4be5a8f259cd54bbda8",
-   "size": 59567
+   "url": "files/1.0.22/app/gui.py",
+   "sha256": "3fd06c5140efb19b8e2a05fe1c1c7b46f914fe3ef6c9a258754388aa72e7ae4b",
+   "size": 62998
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.21/app/autofill.py",
+   "url": "files/1.0.22/app/autofill.py",
    "sha256": "10ab5037c38e9212d51b90137a64b01d87beeacac921df7769f41775d5c7773e",
    "size": 67996
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.21/app/xlsx_cells.py",
+   "url": "files/1.0.22/app/xlsx_cells.py",
    "sha256": "7430856a8d75618cc98921eb9cb3f4742c4a817cf52bde19ecdcf2ae7b3c9508",
    "size": 23153
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.21/app/updater.py",
-   "sha256": "95728a33e6d7a0fbbccc497d635e74a37cff1f609bcd88fd9803acdba3c914ec",
-   "size": 9628
+   "url": "files/1.0.22/app/updater.py",
+   "sha256": "5be8f4abc2f5b1f1fd1b9f2cf8ca6d74908dd2cf0aa15b94e703c04b85e19b2c",
+   "size": 10141
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.21/app/version.py",
-   "sha256": "61db3645baebcd8ef6f85e1a1ca4a91ef30a477c31c0588c1349924911b558a8",
+   "url": "files/1.0.22/app/version.py",
+   "sha256": "8353c330e580c14c461552d0bcf28463fa5d5e02f02daae6242665a448143db9",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.21/매핑사전.xlsx",
+   "url": "files/1.0.22/매핑사전.xlsx",
    "sha256": "85eff1dd7d68849e6ba8e5c16a8e3411ed6f901f61af58b9ee709f7d8741e280",
    "size": 21434
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.21/기본양식.xlsx",
+   "url": "files/1.0.22/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,13 +88,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.21/app/account.py",
+   "url": "files/1.0.22/app/account.py",
    "sha256": "a7b31979f6fce478c7c2c4c17f92077f74b8a8353162faa37be6eebd2a04267f",
    "size": 45567
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.21/app/server_config.json",
+   "url": "files/1.0.22/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }
@@ -102,17 +102,25 @@
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.21/app/new_design.py",
-   "sha256": "6b10151686f5364842a435b7f4eaadff01e830c4909168d35e14f10819e866f3",
-   "size": 5792
+   "url": "files/1.0.22/app/new_design.py",
+   "sha256": "ba0d44378806764796e663e644d4212e4c9182a321487306f682864677cfdb09",
+   "size": 7169
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.21/새디자인양식.xlsx",
+   "url": "files/1.0.22/새디자인양식.xlsx",
    "sha256": "f0d1b29e2cd371aceffbc9067f47f58b4061dfca107779b44d5135b282f17628",
    "size": 44145
   }
  ],
+ "addons": [
+  {
+   "path": "최종양식.xlsx",
+   "url": "files/1.0.22/최종양식.xlsx",
+   "sha256": "67e81d01d6d75d110a57c34d87de101cbc4102e9faa63f07c0320501dbe4fc27",
+   "size": 726626
+  }
+ ],
  "full": "download/보장분석자동기입.zip",
- "sig": "gcJkke1SipLUUe1zjXfl5G4nwxrLGNbmd9K+gzwhoKY0aAXrV0Jy146yUwk7uYlklfOTy8CE/TkKytNR9LKffogPTGL6cmhyXv8A9gJufT7ZQ4SOEdiPZKeL42CNcAS4D90AIVvlFlsGky0hrhUDqcoRTio1pXdNjGxN4jaZRKX/BQWcN581nXtSJmhEuXwAiFnoI9dfdxs1EX7r+SfQEfMY51g3GIxKZbYXWchmYeR1PPmQjqMNT/dvTa5fcB9Y4+OavzR5EUJ7NhsO+4ngr8yUQrIiccM+RLCylkRQ1aU/nukb9QqTYZo2hzz+efUHsv0zgNiG1lGPl/cY5OZEY9uF4tpKcW6blHFWKpMlkzEwaYuN43sC2yZ3+JfPyctooYb6WozC2tqIBjdLAZjlXQJZ/acxieQ8zhR+Bj4DM8rRjYyLfFuHIZimbwIJ9p4XScNNwEu+burOY0191kV/RnGUpioSn3KdzEpHd0aGMnQ+TLDjFZ1k0gxandOE7Aru"
+ "sig": "GgwS3yrH4eI5sDmNvkoXOC/qWDuMZIyw3S1Tj7QExtyr9Um7tMqbh2lAP9ZdnEuzUcX/IuSJ+BxD2t/9bas1MTXIZgqnXYt1M6/GWyWa1maUOaOto2ZztgO8eDwh2lRzRrjYJ0mFr9hd9xeMRVkvJMduE5AvWSVJBZIjCpatDEWh60dmJQE6FHcvsyppJHriWMuhMmwziocH9YXde0U5qmvvtVked4PKS8uleCz5EmRvRUhQ2aoSRYFU3JQh79tfT8iINOyLbj/2/DfHIIrTTuOVo5HNYPoSdJIqYAdzCVX1oRTNLkKS5o8b+e2URQaWPIb5WG5s6q870nVuG4HvTzKNRKsVdVTf8YPOcNjtcoHXVIcCRKYkx/A/cSvPKb7Trrt6+nOgRl1mQdc/RFou44LI4dIeuz2rxICpGicnHVBLe3FZpMpiLFlfGSNkeLNKZol2elWNIBC2eC3jKqMW8WXeZLT7dQkjxIlW5RrW9E5/HkvYttzrS2xMyFPoKcVI"
 }

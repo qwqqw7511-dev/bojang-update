@@ -1,46 +1,46 @@
 {
- "version": "1.0.20",
- "notes": "보안 강화: 새 PC는 관리자 승인(PC 번호 6자리), 첫 로그인 때 사용 서약, 업데이트 파일 서명 확인, 가입·승인 창에 레브랩 카카오톡 문의 링크",
+ "version": "1.0.21",
+ "notes": "분석표 모양 고르기(기존 분석표 / 새 디자인), 다빈치 유사암 수술 빼기, 가입일로 나뉜 계약 등 담보 기입 보완",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.20/app/gui.py",
-   "sha256": "b6c352104902b2ace7b99580d7fffb75201ff1bbdbe8db115c5cc3667b87b389",
-   "size": 54019
+   "url": "files/1.0.21/app/gui.py",
+   "sha256": "4f812afb55570ab708e3487275d886df1c63030ea368c4be5a8f259cd54bbda8",
+   "size": 59567
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.20/app/autofill.py",
-   "sha256": "14d3ecab18b1aa74e9800f37f211a44f22db044671aac14887e324cf81818c5b",
-   "size": 67790
+   "url": "files/1.0.21/app/autofill.py",
+   "sha256": "10ab5037c38e9212d51b90137a64b01d87beeacac921df7769f41775d5c7773e",
+   "size": 67996
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.20/app/xlsx_cells.py",
+   "url": "files/1.0.21/app/xlsx_cells.py",
    "sha256": "7430856a8d75618cc98921eb9cb3f4742c4a817cf52bde19ecdcf2ae7b3c9508",
    "size": 23153
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.20/app/updater.py",
-   "sha256": "f66a6034e1ff760a36bea4d13938b48c0448e65b769bdda721b11b02fac831a3",
-   "size": 9533
+   "url": "files/1.0.21/app/updater.py",
+   "sha256": "95728a33e6d7a0fbbccc497d635e74a37cff1f609bcd88fd9803acdba3c914ec",
+   "size": 9628
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.20/app/version.py",
-   "sha256": "3beddf831001370e9cac2a9a2030237d430117da04f2316807c316979df23661",
+   "url": "files/1.0.21/app/version.py",
+   "sha256": "61db3645baebcd8ef6f85e1a1ca4a91ef30a477c31c0588c1349924911b558a8",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.20/매핑사전.xlsx",
-   "sha256": "fe7b990af7c330de2aa75c9e6d2bd491a767f604cb1f810cd85bd953b4b59d9f",
-   "size": 20952
+   "url": "files/1.0.21/매핑사전.xlsx",
+   "sha256": "85eff1dd7d68849e6ba8e5c16a8e3411ed6f901f61af58b9ee709f7d8741e280",
+   "size": 21434
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.20/기본양식.xlsx",
+   "url": "files/1.0.21/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -88,17 +88,31 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.20/app/account.py",
+   "url": "files/1.0.21/app/account.py",
    "sha256": "a7b31979f6fce478c7c2c4c17f92077f74b8a8353162faa37be6eebd2a04267f",
    "size": 45567
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.20/app/server_config.json",
+   "url": "files/1.0.21/app/server_config.json",
    "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
    "size": 236
   }
  ],
+ "extras": [
+  {
+   "path": "app/new_design.py",
+   "url": "files/1.0.21/app/new_design.py",
+   "sha256": "6b10151686f5364842a435b7f4eaadff01e830c4909168d35e14f10819e866f3",
+   "size": 5792
+  },
+  {
+   "path": "새디자인양식.xlsx",
+   "url": "files/1.0.21/새디자인양식.xlsx",
+   "sha256": "f0d1b29e2cd371aceffbc9067f47f58b4061dfca107779b44d5135b282f17628",
+   "size": 44145
+  }
+ ],
  "full": "download/보장분석자동기입.zip",
- "sig": "Q+turQr4qx93uymn5O1h1GjIU84hgLA1TUg3XaxxwVjiHi8t5UpJwYcV5PLhSYg7j/Cuh2Yz0NI+8lWRiDPvgg3RFKK4ki5s3mRiJZeaw4tuUA1rZw0Mi2B06KszGDSlGHOxaf04JdgMfibN1tNxTpk25mLzgz02V3lZt9oYJxLZKZj7EzroGB2XID3GMUAdZfhw0IKoKHCFRGtBFbk9S0KBSdqTku3GxUBc8GNN8RmHCwcJI7lc67CjMXbBj64YNGYw3BnFqqqzEX3K4a2g0NW7/Tz6SEXS6Z7xNppDw2SFDIA22Nbjqnafb73+U9ChBrAzjKw58lf9PIXb+Ka5JKC8IOAQ2FAHAbnlNx1iuKy2e6HgzvtVilMnYZPK2FLbUx3s7nWaUDJnVn/FG9AXGSHpx8iTDfwcLalTnHNjIJa+YolO52F58fSSpJrwna7lRdxTSvO/qvibeu0Byv5+WbrcmzuzEEN3bU4/sSwIhXWKwBHBY+NgmjH2b5FxHxSl"
+ "sig": "gcJkke1SipLUUe1zjXfl5G4nwxrLGNbmd9K+gzwhoKY0aAXrV0Jy146yUwk7uYlklfOTy8CE/TkKytNR9LKffogPTGL6cmhyXv8A9gJufT7ZQ4SOEdiPZKeL42CNcAS4D90AIVvlFlsGky0hrhUDqcoRTio1pXdNjGxN4jaZRKX/BQWcN581nXtSJmhEuXwAiFnoI9dfdxs1EX7r+SfQEfMY51g3GIxKZbYXWchmYeR1PPmQjqMNT/dvTa5fcB9Y4+OavzR5EUJ7NhsO+4ngr8yUQrIiccM+RLCylkRQ1aU/nukb9QqTYZo2hzz+efUHsv0zgNiG1lGPl/cY5OZEY9uF4tpKcW6blHFWKpMlkzEwaYuN43sC2yZ3+JfPyctooYb6WozC2tqIBjdLAZjlXQJZ/acxieQ8zhR+Bj4DM8rRjYyLfFuHIZimbwIJ9p4XScNNwEu+burOY0191kV/RnGUpioSn3KdzEpHd0aGMnQ+TLDjFZ1k0gxandOE7Aru"
 }

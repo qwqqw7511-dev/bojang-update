@@ -1,46 +1,46 @@
 {
- "version": "1.0.25",
- "notes": "분석표 모양 칸에 실제 분석표 그림이 바로 보이게",
+ "version": "1.0.26",
+ "notes": "분석표 모양을 눌러도 바뀌지 않던 것 고침 · 이름을 분석표 1·2·3으로",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.25/app/gui.py",
-   "sha256": "0ff59374b546d61b74ae1a2bb2808a9d156182c374bb0cfe83f6782ec6735dce",
-   "size": 69385
+   "url": "files/1.0.26/app/gui.py",
+   "sha256": "131aae43c500ca14552d6dfbf532184a0ad7403cab66927e56f5b8e739b899d6",
+   "size": 69634
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.25/app/autofill.py",
+   "url": "files/1.0.26/app/autofill.py",
    "sha256": "10ab5037c38e9212d51b90137a64b01d87beeacac921df7769f41775d5c7773e",
    "size": 67996
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.25/app/xlsx_cells.py",
+   "url": "files/1.0.26/app/xlsx_cells.py",
    "sha256": "7430856a8d75618cc98921eb9cb3f4742c4a817cf52bde19ecdcf2ae7b3c9508",
    "size": 23153
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.25/app/updater.py",
+   "url": "files/1.0.26/app/updater.py",
    "sha256": "e417a19557914e3751ac6e4abb073d6c20aec8c05f62fd7a754c96bd784c20d5",
    "size": 10224
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.25/app/version.py",
-   "sha256": "7ccbe0e84b19080df8b8e5e37d0e379486e167b8ffd4724066a607eb75373b64",
+   "url": "files/1.0.26/app/version.py",
+   "sha256": "bebfd58389be280c03d90a29783d3ae3b4587e2c9e3aa447a7d131a3a7a12023",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.25/매핑사전.xlsx",
+   "url": "files/1.0.26/매핑사전.xlsx",
    "sha256": "85eff1dd7d68849e6ba8e5c16a8e3411ed6f901f61af58b9ee709f7d8741e280",
    "size": 21434
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.25/기본양식.xlsx",
+   "url": "files/1.0.26/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -106,13 +106,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.25/app/account.py",
+   "url": "files/1.0.26/app/account.py",
    "sha256": "c60a76db831ddfd91f8b349ed0e45e2cbe3bf11c3e1b8c77b9e555a9f421ce9d",
    "size": 43985
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.25/app/server_config.json",
+   "url": "files/1.0.26/app/server_config.json",
    "sha256": "7c574f889d569c80c8e2ac1ee1a85d975f7d188a6be1977f2406e8ee5246ec09",
    "size": 231
   }
@@ -120,13 +120,13 @@
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.25/app/new_design.py",
+   "url": "files/1.0.26/app/new_design.py",
    "sha256": "4070da859b7919bb454565de8a56ec42fc8b5571d07f23c0c424dcc0581a84e2",
    "size": 7922
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.25/새디자인양식.xlsx",
+   "url": "files/1.0.26/새디자인양식.xlsx",
    "sha256": "49b1454bab2cbabf9ab7c4d6a006227f77af42060c664b208f4d734a795c11b7",
    "size": 44245
   }
@@ -134,29 +134,29 @@
  "addons": [
   {
    "path": "최종양식.xlsx",
-   "url": "files/1.0.25/최종양식.xlsx",
+   "url": "files/1.0.26/최종양식.xlsx",
    "sha256": "294f8c0e8b01f84f21d6886dae5ac0eae535710e23593e779700f538afedd02b",
    "size": 726589
   },
   {
    "path": "app/preview_old.png",
-   "url": "files/1.0.25/app/preview_old.png",
+   "url": "files/1.0.26/app/preview_old.png",
    "sha256": "4c50bd352d362619b14decbf67ef9d00b9d34ef6a33f44e77b1c59cdc283adaa",
    "size": 80529
   },
   {
    "path": "app/preview_new.png",
-   "url": "files/1.0.25/app/preview_new.png",
+   "url": "files/1.0.26/app/preview_new.png",
    "sha256": "34b47504ace2b47735c8201269451c5629f6641b0d77d4e76d5c767fa1725a56",
    "size": 135389
   },
   {
    "path": "app/preview_final.png",
-   "url": "files/1.0.25/app/preview_final.png",
+   "url": "files/1.0.26/app/preview_final.png",
    "sha256": "0c23e3bb221dfb0596246c317f922ce21eb5d2b6e8f0735d8d03461031e5d528",
    "size": 57399
   }
  ],
  "full": "download/보장분석자동기입.zip",
- "sig": "a4xTqhcFJyHrtwmcnYqjHzqnZLo3zE3s8VdDC2kwl6AP0nT+cpVsVDOX1EVLFxmk9Mw83lPkYB+fYB5VypQ0OriSEYnOmi2ZLMpAu82ZSYNbF/mSgY393RLEqPq1InIC9Qj/V80Un9cxDD99YRIhACf5Cf/Hk/MxcrX1KaaWEmttwxBtQDA0JjevziBYMg03NxixWGe2PKQ68lzM0j6EImKCca6+0IoWbcUz/H/MKZvRnAdUfwBW6dcoiLzf+M6msFuZCw1YfGvUlcXdjIMkPUY6fEQ4MZtJyiHqz+3FQZpYTALc/+do/Ml6Iy5luqbrnCSwrQv9g4spb0Ad0ALXH2ntMQ0+bG94llXU1TY3nueqP/VKV70QLhs65Mgpc8XiXArLuqM1eJh5p2onJuMkXHNxNhcsjtNpTNXSMA4KplMP0+PmCz5QwDpS/rj35nlNCIX80YjuaikXNb0gqKYSxoo9G47ZqZZ4BzptDjlRv5BIJ7m9d7lkBP1YuGcgnQoP"
+ "sig": "VsSUFBekpGiixORCsP8/1FxzKbDHIbSfOOAEeDHsb3yAg5Fgh0Gy3gY3XpNj7t3PpVDvqQNj0q5mmSk5iIVxP7flHNRZUo778Rwc7tzr8wVhZt2nSOjRCXNajfbOZustzAVyJSiGixccGg7ITqMGTdGiEOys/lcj57WcI3b1ybx4cED9qUCq62xAW1A2IkqTufg2j8i6zufmxFtlC18E4QsCodrvYsBWBLZiO3Zv7Dcxc7KiP/Qxy43BaQsX6enYkIeciO1pwMZXChOrkt6ktk1emxO+P3fm/2l5k0/4I6XTVgaihwtt/n8TU7VFA+I7f152ErSY4s9oNfW4f3MBDLNViGhIs8AGmaUtqIOGpNdaqVnT4oAk2ZrAJ5k1EA1n4lUJOxpspiLGg9RAed9HD5zAbwppzWNyMQX/Xr9PxFlH3nEwNZP/BmIT/c81BzUJNqqDGkRfQOql7jYwWpQSHYGgSIPl35TIkn0SiFyyOgOfVmMa+YCaENdEmvmP+5gv"
 }

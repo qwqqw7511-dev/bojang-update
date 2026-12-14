@@ -1,46 +1,46 @@
 {
- "version": "1.0.24",
- "notes": "카카오 계정으로 로그인 · 글꼴과 간격 새로 · 미리보기에서 분석표 모양을 그림으로 보기",
+ "version": "1.0.25",
+ "notes": "분석표 모양 칸에 실제 분석표 그림이 바로 보이게",
  "files": [
   {
    "path": "app/gui.py",
-   "url": "files/1.0.24/app/gui.py",
-   "sha256": "ea7c1b3507bc14be196cb0382267ebd144114232eed659b9cc58658b06b6aa40",
-   "size": 69046
+   "url": "files/1.0.25/app/gui.py",
+   "sha256": "0ff59374b546d61b74ae1a2bb2808a9d156182c374bb0cfe83f6782ec6735dce",
+   "size": 69385
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.24/app/autofill.py",
+   "url": "files/1.0.25/app/autofill.py",
    "sha256": "10ab5037c38e9212d51b90137a64b01d87beeacac921df7769f41775d5c7773e",
    "size": 67996
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.24/app/xlsx_cells.py",
+   "url": "files/1.0.25/app/xlsx_cells.py",
    "sha256": "7430856a8d75618cc98921eb9cb3f4742c4a817cf52bde19ecdcf2ae7b3c9508",
    "size": 23153
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.24/app/updater.py",
+   "url": "files/1.0.25/app/updater.py",
    "sha256": "e417a19557914e3751ac6e4abb073d6c20aec8c05f62fd7a754c96bd784c20d5",
    "size": 10224
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.24/app/version.py",
-   "sha256": "bb30d6cf026873cca21118d6e2abfd03f07685fbfd2466650625548f359ec985",
+   "url": "files/1.0.25/app/version.py",
+   "sha256": "7ccbe0e84b19080df8b8e5e37d0e379486e167b8ffd4724066a607eb75373b64",
    "size": 85
   },
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.24/매핑사전.xlsx",
+   "url": "files/1.0.25/매핑사전.xlsx",
    "sha256": "85eff1dd7d68849e6ba8e5c16a8e3411ed6f901f61af58b9ee709f7d8741e280",
    "size": 21434
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.24/기본양식.xlsx",
+   "url": "files/1.0.25/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
   }
@@ -73,8 +73,8 @@
   {
    "path": "app/fonts/OFL.txt",
    "url": "files/fonts/OFL.txt",
-   "sha256": "4a8e3f92a51de4ca7b18ac2f462abf5fa22c76ec9a2685dda6a0ed95c8715479",
-   "size": 4513
+   "sha256": "b04538c9abec39a3db75108cf0af0fd9c77032fe8aa2cf38345b4d250e98e38e",
+   "size": 4419
   },
   {
    "path": "app/fonts/Freesentation-6SemiBold.ttf",
@@ -106,27 +106,27 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.24/app/account.py",
+   "url": "files/1.0.25/app/account.py",
    "sha256": "c60a76db831ddfd91f8b349ed0e45e2cbe3bf11c3e1b8c77b9e555a9f421ce9d",
    "size": 43985
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.24/app/server_config.json",
-   "sha256": "1814bd4d37e99975d076e830c8eafa82e5c1f1ea5ef1b83f9658412eb5799e2f",
-   "size": 236
+   "url": "files/1.0.25/app/server_config.json",
+   "sha256": "7c574f889d569c80c8e2ac1ee1a85d975f7d188a6be1977f2406e8ee5246ec09",
+   "size": 231
   }
  ],
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.24/app/new_design.py",
+   "url": "files/1.0.25/app/new_design.py",
    "sha256": "4070da859b7919bb454565de8a56ec42fc8b5571d07f23c0c424dcc0581a84e2",
    "size": 7922
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.24/새디자인양식.xlsx",
+   "url": "files/1.0.25/새디자인양식.xlsx",
    "sha256": "49b1454bab2cbabf9ab7c4d6a006227f77af42060c664b208f4d734a795c11b7",
    "size": 44245
   }
@@ -134,29 +134,29 @@
  "addons": [
   {
    "path": "최종양식.xlsx",
-   "url": "files/1.0.24/최종양식.xlsx",
+   "url": "files/1.0.25/최종양식.xlsx",
    "sha256": "294f8c0e8b01f84f21d6886dae5ac0eae535710e23593e779700f538afedd02b",
    "size": 726589
   },
   {
    "path": "app/preview_old.png",
-   "url": "files/1.0.24/app/preview_old.png",
+   "url": "files/1.0.25/app/preview_old.png",
    "sha256": "4c50bd352d362619b14decbf67ef9d00b9d34ef6a33f44e77b1c59cdc283adaa",
    "size": 80529
   },
   {
    "path": "app/preview_new.png",
-   "url": "files/1.0.24/app/preview_new.png",
+   "url": "files/1.0.25/app/preview_new.png",
    "sha256": "34b47504ace2b47735c8201269451c5629f6641b0d77d4e76d5c767fa1725a56",
    "size": 135389
   },
   {
    "path": "app/preview_final.png",
-   "url": "files/1.0.24/app/preview_final.png",
+   "url": "files/1.0.25/app/preview_final.png",
    "sha256": "0c23e3bb221dfb0596246c317f922ce21eb5d2b6e8f0735d8d03461031e5d528",
    "size": 57399
   }
  ],
  "full": "download/보장분석자동기입.zip",
- "sig": "finQQDCzn5Jlp5Ppq3dP62hMEIUvMthJAbUo9/CMS6ZQNhk8T/pkSz39LeQ6Jd4kYXUxEdLUVqsgsUmx9kEsKiCo6l56mi7GmvC7rEVhRtU126HcRErNqzlO4Qv1eBEPt864PNcS4N1WsoG7khevd5DJC+fW/jSAU8ZSP81BTIDbpKvsX338HquKJlO2DWjqB0OrAC/IIU7uvjO0IIKyTPUgOZrNTvoOKhmwNeZugK02o9ZMrVge7hF60nJGf31GcNfoQA8HZJo4bfKMElI09Mvkw23t/xkWJYedOWOPbjMpXYuBa+IGlwyV9XrG5IL2lK9eHn017HMTmgwNnhhhcEbsIhxfbkCX59ZGUCqNaahhA85RBOCO+zURRCSjlOW7aiMBm5LfqtrVvyrAurqz7pP01dgQQZOzcnvzR+i/i4/Hx1T8Xsu3GXd8EQBRrvc72p7iFw6YXOsmEgEeZq2fyiB6AyDto/9aKglniLKmpGS13AjZ3Cf0MdSj9LCkFggv"
+ "sig": "a4xTqhcFJyHrtwmcnYqjHzqnZLo3zE3s8VdDC2kwl6AP0nT+cpVsVDOX1EVLFxmk9Mw83lPkYB+fYB5VypQ0OriSEYnOmi2ZLMpAu82ZSYNbF/mSgY393RLEqPq1InIC9Qj/V80Un9cxDD99YRIhACf5Cf/Hk/MxcrX1KaaWEmttwxBtQDA0JjevziBYMg03NxixWGe2PKQ68lzM0j6EImKCca6+0IoWbcUz/H/MKZvRnAdUfwBW6dcoiLzf+M6msFuZCw1YfGvUlcXdjIMkPUY6fEQ4MZtJyiHqz+3FQZpYTALc/+do/Ml6Iy5luqbrnCSwrQv9g4spb0Ad0ALXH2ntMQ0+bG94llXU1TY3nueqP/VKV70QLhs65Mgpc8XiXArLuqM1eJh5p2onJuMkXHNxNhcsjtNpTNXSMA4KplMP0+PmCz5QwDpS/rj35nlNCIX80YjuaikXNb0gqKYSxoo9G47ZqZZ4BzptDjlRv5BIJ7m9d7lkBP1YuGcgnQoP"
 }

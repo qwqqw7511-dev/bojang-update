@@ -1,48 +1,48 @@
 {
- "version": "1.0.26",
- "notes": "분석표 모양을 눌러도 바뀌지 않던 것 고침 · 이름을 분석표 1·2·3으로",
+ "version": "1.0.27",
+ "notes": "분석표 2에서 이름이 분홍 막대에 가려지던 것 고침 · 빠지거나 잘못 들어가던 담보·계약 바로잡음 · 확인할 내용 알림 강화",
  "files": [
   {
-   "path": "app/gui.py",
-   "url": "files/1.0.26/app/gui.py",
-   "sha256": "131aae43c500ca14552d6dfbf532184a0ad7403cab66927e56f5b8e739b899d6",
-   "size": 69634
-  },
-  {
-   "path": "app/autofill.py",
-   "url": "files/1.0.26/app/autofill.py",
-   "sha256": "10ab5037c38e9212d51b90137a64b01d87beeacac921df7769f41775d5c7773e",
-   "size": 67996
-  },
-  {
-   "path": "app/xlsx_cells.py",
-   "url": "files/1.0.26/app/xlsx_cells.py",
-   "sha256": "7430856a8d75618cc98921eb9cb3f4742c4a817cf52bde19ecdcf2ae7b3c9508",
-   "size": 23153
-  },
-  {
-   "path": "app/updater.py",
-   "url": "files/1.0.26/app/updater.py",
-   "sha256": "e417a19557914e3751ac6e4abb073d6c20aec8c05f62fd7a754c96bd784c20d5",
-   "size": 10224
-  },
-  {
-   "path": "app/version.py",
-   "url": "files/1.0.26/app/version.py",
-   "sha256": "bebfd58389be280c03d90a29783d3ae3b4587e2c9e3aa447a7d131a3a7a12023",
-   "size": 85
-  },
-  {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.26/매핑사전.xlsx",
-   "sha256": "85eff1dd7d68849e6ba8e5c16a8e3411ed6f901f61af58b9ee709f7d8741e280",
-   "size": 21434
+   "url": "files/1.0.27/매핑사전.xlsx",
+   "sha256": "fa9a918737d01a8d50816a2dddc44fcf4939b06b9f7bab76a142f48b756facde",
+   "size": 21932
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.26/기본양식.xlsx",
+   "url": "files/1.0.27/기본양식.xlsx",
    "sha256": "64857f188537d831fc6ed4252f400e9b37ed2a96b3fde75f85124c1499faddae",
    "size": 849469
+  },
+  {
+   "path": "app/gui.py",
+   "url": "files/1.0.27/app/gui.py",
+   "sha256": "3b65caf8fbe5ec87464b6f16b8fc3554611f74d2aed085a681a08abc8743fce5",
+   "size": 76417
+  },
+  {
+   "path": "app/autofill.py",
+   "url": "files/1.0.27/app/autofill.py",
+   "sha256": "d744da835c0de256141d5e42a19fce5fb320c8154f3fc57fe4f9ee87c38d9066",
+   "size": 112278
+  },
+  {
+   "path": "app/xlsx_cells.py",
+   "url": "files/1.0.27/app/xlsx_cells.py",
+   "sha256": "067ec59cbda9622a8ce5e4a653c1f916b07fe1b18f028fd63d716be2cb2e78cf",
+   "size": 33762
+  },
+  {
+   "path": "app/updater.py",
+   "url": "files/1.0.27/app/updater.py",
+   "sha256": "0be0ea62be681fdb1db25f7886cc6a18efd301e345622e88098793c60d6d4018",
+   "size": 12763
+  },
+  {
+   "path": "app/version.py",
+   "url": "files/1.0.27/app/version.py",
+   "sha256": "cc075078f0db7f4c9ba708e89ef89838e3fb6b7357908e8e432a05e2b4e4945a",
+   "size": 648
   }
  ],
  "fonts": [
@@ -106,13 +106,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.26/app/account.py",
-   "sha256": "c60a76db831ddfd91f8b349ed0e45e2cbe3bf11c3e1b8c77b9e555a9f421ce9d",
-   "size": 43985
+   "url": "files/1.0.27/app/account.py",
+   "sha256": "76915fca72cb8f7f6980d515002f97a648faa66d9d4c5ce0cf769c9d4048c0d6",
+   "size": 50528
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.26/app/server_config.json",
+   "url": "files/1.0.27/app/server_config.json",
    "sha256": "7c574f889d569c80c8e2ac1ee1a85d975f7d188a6be1977f2406e8ee5246ec09",
    "size": 231
   }
@@ -120,13 +120,13 @@
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.26/app/new_design.py",
-   "sha256": "4070da859b7919bb454565de8a56ec42fc8b5571d07f23c0c424dcc0581a84e2",
-   "size": 7922
+   "url": "files/1.0.27/app/new_design.py",
+   "sha256": "6d154599c5b49d65d9645ccd2668db469e706826c7060e48c9fc06109973176b",
+   "size": 13860
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.26/새디자인양식.xlsx",
+   "url": "files/1.0.27/새디자인양식.xlsx",
    "sha256": "49b1454bab2cbabf9ab7c4d6a006227f77af42060c664b208f4d734a795c11b7",
    "size": 44245
   }
@@ -134,29 +134,29 @@
  "addons": [
   {
    "path": "최종양식.xlsx",
-   "url": "files/1.0.26/최종양식.xlsx",
+   "url": "files/1.0.27/최종양식.xlsx",
    "sha256": "294f8c0e8b01f84f21d6886dae5ac0eae535710e23593e779700f538afedd02b",
    "size": 726589
   },
   {
    "path": "app/preview_old.png",
-   "url": "files/1.0.26/app/preview_old.png",
+   "url": "files/1.0.27/app/preview_old.png",
    "sha256": "4c50bd352d362619b14decbf67ef9d00b9d34ef6a33f44e77b1c59cdc283adaa",
    "size": 80529
   },
   {
    "path": "app/preview_new.png",
-   "url": "files/1.0.26/app/preview_new.png",
+   "url": "files/1.0.27/app/preview_new.png",
    "sha256": "34b47504ace2b47735c8201269451c5629f6641b0d77d4e76d5c767fa1725a56",
    "size": 135389
   },
   {
    "path": "app/preview_final.png",
-   "url": "files/1.0.26/app/preview_final.png",
+   "url": "files/1.0.27/app/preview_final.png",
    "sha256": "0c23e3bb221dfb0596246c317f922ce21eb5d2b6e8f0735d8d03461031e5d528",
    "size": 57399
   }
  ],
  "full": "download/보장분석자동기입.zip",
- "sig": "VsSUFBekpGiixORCsP8/1FxzKbDHIbSfOOAEeDHsb3yAg5Fgh0Gy3gY3XpNj7t3PpVDvqQNj0q5mmSk5iIVxP7flHNRZUo778Rwc7tzr8wVhZt2nSOjRCXNajfbOZustzAVyJSiGixccGg7ITqMGTdGiEOys/lcj57WcI3b1ybx4cED9qUCq62xAW1A2IkqTufg2j8i6zufmxFtlC18E4QsCodrvYsBWBLZiO3Zv7Dcxc7KiP/Qxy43BaQsX6enYkIeciO1pwMZXChOrkt6ktk1emxO+P3fm/2l5k0/4I6XTVgaihwtt/n8TU7VFA+I7f152ErSY4s9oNfW4f3MBDLNViGhIs8AGmaUtqIOGpNdaqVnT4oAk2ZrAJ5k1EA1n4lUJOxpspiLGg9RAed9HD5zAbwppzWNyMQX/Xr9PxFlH3nEwNZP/BmIT/c81BzUJNqqDGkRfQOql7jYwWpQSHYGgSIPl35TIkn0SiFyyOgOfVmMa+YCaENdEmvmP+5gv"
+ "sig": "Ca4nVJSBDvxC+gMtXlQ01vfNHzbRQ7sBMBPSgjfUz8FVZJVC9j5JGQaAtCdg/1ckm2ahMxIsEQG2+Qc5u8lfRYBY3hMwYek6iGksIPcdRuGMuMgQdJuz7ix9180QwEv+l+uyAcucrjaLmrz5qile0TwbIxdiTfBKfSEZG+g+dFBb0IuJzUsl3UHF3uU4756uYWjd2PeaTmz/9LJfSfI2MfG6jXO7o4yHcVBGL9L7yFfaLtCCqNGPSXUTTcd8q8UutlQL5akVs3xEE2snwTWyofinttuSvlBuKloFCywAiO4wxe/1hcXeLicWK03R84bfTUTIEG6XJfgPWvXz6OOXirX4RSHEPGB8kG/PVPzp0T0ftl+kBd6t17hAeicqpBoWghPMFodYR0ezMDbll0TvXitOc+AcVR1gRykv4p04quCv85tJkL7ecJCK79g1wYmf5LHWVMO1oV+n1RykXGLaGWT8246HsbgyIJZArabT4uMXMUe4V6t85pOY7aL+QF22"
 }

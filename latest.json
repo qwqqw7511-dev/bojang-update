@@ -1,47 +1,47 @@
 {
- "version": "1.0.30",
- "notes": "빠지거나 잘못 더해질 수 있던 담보를 알려 줌 (음수·못 읽은 금액, 주요 담보가 빠지거나 여러 번 더해질 때, 뇌동맥류수술비는 빼고 알림) · 질병사망 없는 생명보험의 상해사망, 상해·질병 묶음 실손 두 칸 모두 기입 · 만기 나이·생년월일·납입기간 읽기 바로잡음 · 안내 글 잘림 고침",
+ "version": "1.0.31",
+ "notes": "종합병원에서만 주는 수술비는 빼고 알림 · 위암·지주막하출혈·산정특례처럼 일부만 보장하는 담보가 일반 칸에 들어가면 알림 · 교통사고처리지원금이 두 줄로 더해지면 알림",
  "files": [
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.30/매핑사전.xlsx",
+   "url": "files/1.0.31/매핑사전.xlsx",
    "sha256": "fa9a918737d01a8d50816a2dddc44fcf4939b06b9f7bab76a142f48b756facde",
    "size": 21932
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.30/기본양식.xlsx",
+   "url": "files/1.0.31/기본양식.xlsx",
    "sha256": "e91dcdc8845475abc3de9891d27655eae4a1b22e3f18bfb23601320fd6e367a5",
    "size": 832753
   },
   {
    "path": "app/gui.py",
-   "url": "files/1.0.30/app/gui.py",
+   "url": "files/1.0.31/app/gui.py",
    "sha256": "27ac4e506a74e47101234c4fb4a94427b381a93cbbabe7af2c10f83cf5e1d8d6",
    "size": 77681
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.30/app/autofill.py",
-   "sha256": "9928af223ead2da32b7e1eac102d17ba8ed3dfe0da7ff039d3abbb5bcfa1d640",
-   "size": 122606
+   "url": "files/1.0.31/app/autofill.py",
+   "sha256": "08636aa1135d485e5a79d5400cd2a76f1c2cf904706c29882aca3f6fd8a5490e",
+   "size": 124773
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.30/app/xlsx_cells.py",
+   "url": "files/1.0.31/app/xlsx_cells.py",
    "sha256": "b7bc5954061d1859499b3b66f0cbcd6c53bccb672152a3925893a72755df611c",
    "size": 34584
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.30/app/updater.py",
+   "url": "files/1.0.31/app/updater.py",
    "sha256": "40131eeb2cbb5abd552a82cacc41d6aab903c86d7da0b289a705236849e2cbc2",
    "size": 13126
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.30/app/version.py",
-   "sha256": "ad9cc6f29a7e831e3b41550e455165155ac956cd38a5d44d714e8313ada0f578",
+   "url": "files/1.0.31/app/version.py",
+   "sha256": "1cb1c827aa10aa939d054e7117ae46ee57a68323f60da24decea9697c710e98f",
    "size": 648
   }
  ],
@@ -106,13 +106,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.30/app/account.py",
+   "url": "files/1.0.31/app/account.py",
    "sha256": "aea9181ef29a469d7d85374e6dd929e10a6b4388fa9a810d2467229e3d2ce173",
    "size": 50595
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.30/app/server_config.json",
+   "url": "files/1.0.31/app/server_config.json",
    "sha256": "7c574f889d569c80c8e2ac1ee1a85d975f7d188a6be1977f2406e8ee5246ec09",
    "size": 231
   }
@@ -120,13 +120,13 @@
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.30/app/new_design.py",
+   "url": "files/1.0.31/app/new_design.py",
    "sha256": "a5a3ff82217acfaf1cd48e16fe36bea3261cf5dc6631a25aab052754d22424b7",
    "size": 14179
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.30/새디자인양식.xlsx",
+   "url": "files/1.0.31/새디자인양식.xlsx",
    "sha256": "49b1454bab2cbabf9ab7c4d6a006227f77af42060c664b208f4d734a795c11b7",
    "size": 44245
   }
@@ -134,29 +134,29 @@
  "addons": [
   {
    "path": "최종양식.xlsx",
-   "url": "files/1.0.30/최종양식.xlsx",
+   "url": "files/1.0.31/최종양식.xlsx",
    "sha256": "294f8c0e8b01f84f21d6886dae5ac0eae535710e23593e779700f538afedd02b",
    "size": 726589
   },
   {
    "path": "app/preview_old.png",
-   "url": "files/1.0.30/app/preview_old.png",
+   "url": "files/1.0.31/app/preview_old.png",
    "sha256": "4c50bd352d362619b14decbf67ef9d00b9d34ef6a33f44e77b1c59cdc283adaa",
    "size": 80529
   },
   {
    "path": "app/preview_new.png",
-   "url": "files/1.0.30/app/preview_new.png",
+   "url": "files/1.0.31/app/preview_new.png",
    "sha256": "34b47504ace2b47735c8201269451c5629f6641b0d77d4e76d5c767fa1725a56",
    "size": 135389
   },
   {
    "path": "app/preview_final.png",
-   "url": "files/1.0.30/app/preview_final.png",
+   "url": "files/1.0.31/app/preview_final.png",
    "sha256": "0c23e3bb221dfb0596246c317f922ce21eb5d2b6e8f0735d8d03461031e5d528",
    "size": 57399
   }
  ],
  "full": "download/보장분석자동기입.zip",
- "sig": "OtUYVZMmPg/WaoDmg2I9OrtZXSCXeZeMYp/I+ZkjJxhee0Z5GBd7y17IYPwNNlZuR8kAmSUKbJSu4cw33nDDlsrhqmXbat5KPGBbrzxq81n6orlkm5Q5bjND2mLPQhL3KxJfzVJZkcbBAk1EvZ6rUh0qry1mhPJKF/dShycDuhODIwWEypIqOi0fQvgnirpO2TSwZ8A99NE5N2BzUZbjyDXApN9MmjOFuUkZFnfjOKaTHghDdtWROlZKR3XVTL13bGE1qxHJ7RyAIaWHfs4toY44nlBvz/q9h2x0BKRqiUjkYlyu6Qud+hJbimOSlKvP28y7u6tb4NIrIhrmMhAvAzKh7xGLo+/H01iqP90W6OIwK8bzlScn9aWg7XA0rH75eglXdRZqT8fTT2r2GWt0DepmJYC0h1FzEJEVjEiEQyRGBRWLJOjVQoQ82BOqcCcR9PSILWZ5Ew1l+AaTpeKDvvj6he/Gytk5PII2nn3jTuoTesZQCa2j4Pywa29qkrJ3"
+ "sig": "Q8g2Pp4WI3PmOHsXLgswQOboK9YwyLz0kXvvQ2XHZBeojABylMkbPsoB7k3F7Pr1SIPKsRiObiOAh54g/LvvWLwpML9Zu2TDp5hdAGSvD+vbIZMVhL0xgDXc5wiNtH3Vf95lgZDb3PnOHLh7W3hzUtkzvom9CHu0xY1eHk00wg3BtVCbFjPMm5vLxnw6zTKvwwqVq7niavIbjukWosKMo+LxKrHAAjxJABCzV+xVw6m4QXK+BbyNBMatucScl1TklP0zR4tyyr3IXYKvD+R3PFKbRHVFBbR7gIUojypzx0pE0pzOl6crOtlZWh4tw8wZx58IaoQiG/enXl3igkxEsvYniFfoLrIq/CcVp8uyiqbcjX4BYD8vqh+zdNn/ErEu4aAbUtGvWO5/7hNvCUCnxjHc74zZpFNa8YMmgZxjbOLNreLpQyRnQ7g1BZSSspRippGm6X5WNuoXfrrtbJM/r2GiyILP267FHakn3AZJxZmeI2lt9EBouI2Rywuvqdud"
 }

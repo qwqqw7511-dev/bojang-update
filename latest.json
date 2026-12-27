@@ -1,74 +1,74 @@
 {
- "version": "1.0.32",
- "notes": "첫 암에는 안 주는 매년계속받는암진단과 한 해 두 번째 수술부터 주는 종수술비는 빼고 알림 · 용종 수술·신의료기술 치료비는 종 칸에서 빼고 알림 · 일부만 보장하는 담보를 더 많이 알아보고 알림 · 창을 여러 개 켜도 로그인이 풀리지 않게, 회사 보안망에서도 로그인",
+ "version": "1.0.33",
+ "notes": "[고객 리포트 저장]으로 고객에게 보여 줄 쉬운 PDF 만들기 · [후분석·숫자 고치기]에서 유지·해지·감액과 새 보험을 넣고 틀린 숫자도 고치기 · [전에 만든 분석표 불러오기]로 이어서 하기 · 글자를 더 또렷하게",
  "files": [
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.32/매핑사전.xlsx",
+   "url": "files/1.0.33/매핑사전.xlsx",
    "sha256": "fa9a918737d01a8d50816a2dddc44fcf4939b06b9f7bab76a142f48b756facde",
    "size": 21932
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.32/기본양식.xlsx",
+   "url": "files/1.0.33/기본양식.xlsx",
    "sha256": "e91dcdc8845475abc3de9891d27655eae4a1b22e3f18bfb23601320fd6e367a5",
    "size": 832753
   },
   {
    "path": "app/gui.py",
-   "url": "files/1.0.32/app/gui.py",
-   "sha256": "6e77b5aa83185d70c0de1015ca062866c2737aeff93930b5f3ae72961895ec17",
-   "size": 78991
+   "url": "files/1.0.33/app/gui.py",
+   "sha256": "35644bda825ef38608c449e72b6cfe94b0dd9205e7a312d393a2a53bb4610b09",
+   "size": 115526
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.32/app/autofill.py",
-   "sha256": "ed794a13b8e86aebe184d52c022c109fc611f10fb38d232b24859f8040c938d4",
-   "size": 128351
+   "url": "files/1.0.33/app/autofill.py",
+   "sha256": "34c0472df606c85977b4915ccc477f4cf9c2871b025e922018ed143700542bb8",
+   "size": 128411
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.32/app/xlsx_cells.py",
-   "sha256": "b7bc5954061d1859499b3b66f0cbcd6c53bccb672152a3925893a72755df611c",
-   "size": 34584
+   "url": "files/1.0.33/app/xlsx_cells.py",
+   "sha256": "c74091464e6d93a43c94e41283a63250ad21d7228d7eac727832fdfe62eded77",
+   "size": 35438
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.32/app/updater.py",
-   "sha256": "40131eeb2cbb5abd552a82cacc41d6aab903c86d7da0b289a705236849e2cbc2",
-   "size": 13126
+   "url": "files/1.0.33/app/updater.py",
+   "sha256": "ab7e40a08bfa7dae843bc4e2aedbffb5eaf4d2b43a16fb08bab37e76b94b0865",
+   "size": 13930
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.32/app/version.py",
-   "sha256": "f10ef0d0fa61ffc7c4bb0a2a3a9e68ae794d733180ee18a1ef0c1a4a1c6d4c54",
+   "url": "files/1.0.33/app/version.py",
+   "sha256": "acf580113941da406bd041a47e1c8dbd13eaa46405eae43ad056391328ebf30b",
    "size": 641
   }
  ],
  "fonts": [
   {
-   "path": "app/fonts/Pretendard-Regular.otf",
-   "url": "files/fonts/Pretendard-Regular.otf",
-   "sha256": "3ffbacde6ab8411f1d2db54bb9b1f0b3ee2a738932033722cf0388c06aed1c93",
-   "size": 1574352
+   "path": "app/fonts/Pretendard-Regular.ttf",
+   "url": "files/fonts/Pretendard-Regular.ttf",
+   "sha256": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+   "size": 2725828
   },
   {
-   "path": "app/fonts/Pretendard-SemiBold.otf",
-   "url": "files/fonts/Pretendard-SemiBold.otf",
-   "sha256": "c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118",
-   "size": 1583704
+   "path": "app/fonts/Pretendard-SemiBold.ttf",
+   "url": "files/fonts/Pretendard-SemiBold.ttf",
+   "sha256": "5e1c548732af70873103066c16e1369b9a8a871f0b38c321a1d5bc73e43cea2d",
+   "size": 2671468
   },
   {
-   "path": "app/fonts/Pretendard-Bold.otf",
-   "url": "files/fonts/Pretendard-Bold.otf",
-   "sha256": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
-   "size": 1576660
+   "path": "app/fonts/Pretendard-Bold.ttf",
+   "url": "files/fonts/Pretendard-Bold.ttf",
+   "sha256": "c16b88c670d23e83fa1170c954cbc4822d3b8dad3c3cde15d798a94b43d97985",
+   "size": 2661752
   },
   {
-   "path": "app/fonts/Pretendard-ExtraBold.otf",
-   "url": "files/fonts/Pretendard-ExtraBold.otf",
-   "sha256": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd",
-   "size": 1568512
+   "path": "app/fonts/Pretendard-ExtraBold.ttf",
+   "url": "files/fonts/Pretendard-ExtraBold.ttf",
+   "sha256": "eedbd2877218242323bdff816684f7f5c325e54ae820d5b78eec9a5e5c7edef6",
+   "size": 2669648
   },
   {
    "path": "app/fonts/OFL.txt",
@@ -106,13 +106,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.32/app/account.py",
+   "url": "files/1.0.33/app/account.py",
    "sha256": "e74d9dfc8ced3feb4db44511f3771db23d740b1374c81ead2235c7385e6d7b00",
    "size": 52371
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.32/app/server_config.json",
+   "url": "files/1.0.33/app/server_config.json",
    "sha256": "7c574f889d569c80c8e2ac1ee1a85d975f7d188a6be1977f2406e8ee5246ec09",
    "size": 231
   }
@@ -120,13 +120,13 @@
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.32/app/new_design.py",
-   "sha256": "a5a3ff82217acfaf1cd48e16fe36bea3261cf5dc6631a25aab052754d22424b7",
-   "size": 14179
+   "url": "files/1.0.33/app/new_design.py",
+   "sha256": "5abb0be385ebc1fc1f34c291f8277cfd8a5d73a8b58dcc85ffb09007b16b9d1c",
+   "size": 30473
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.32/새디자인양식.xlsx",
+   "url": "files/1.0.33/새디자인양식.xlsx",
    "sha256": "49b1454bab2cbabf9ab7c4d6a006227f77af42060c664b208f4d734a795c11b7",
    "size": 44245
   }
@@ -134,29 +134,35 @@
  "addons": [
   {
    "path": "최종양식.xlsx",
-   "url": "files/1.0.32/최종양식.xlsx",
+   "url": "files/1.0.33/최종양식.xlsx",
    "sha256": "294f8c0e8b01f84f21d6886dae5ac0eae535710e23593e779700f538afedd02b",
    "size": 726589
   },
   {
+   "path": "app/customer_report.py",
+   "url": "files/1.0.33/app/customer_report.py",
+   "sha256": "68c61d4b02931c904ef262a80cf495533f7605455cfa774ae061e9bac8c3dc33",
+   "size": 42429
+  },
+  {
    "path": "app/preview_old.png",
-   "url": "files/1.0.32/app/preview_old.png",
+   "url": "files/1.0.33/app/preview_old.png",
    "sha256": "4c50bd352d362619b14decbf67ef9d00b9d34ef6a33f44e77b1c59cdc283adaa",
    "size": 80529
   },
   {
    "path": "app/preview_new.png",
-   "url": "files/1.0.32/app/preview_new.png",
+   "url": "files/1.0.33/app/preview_new.png",
    "sha256": "34b47504ace2b47735c8201269451c5629f6641b0d77d4e76d5c767fa1725a56",
    "size": 135389
   },
   {
    "path": "app/preview_final.png",
-   "url": "files/1.0.32/app/preview_final.png",
+   "url": "files/1.0.33/app/preview_final.png",
    "sha256": "0c23e3bb221dfb0596246c317f922ce21eb5d2b6e8f0735d8d03461031e5d528",
    "size": 57399
   }
  ],
  "full": "download/보장분석자동기입.zip",
- "sig": "fvI9DwQMw+8JxYHUtod9zU5MVonBdyAKWUquuMVdrAK2KfTfPdjVhKU+VZAtnp5il0V3rDonzIQQvpULo5aj2v1e4EiJhoHEX55GGpfQwO6IJ5fSZae5E5XPTvdlF34pZi1SInOmgwarCF/TrE4kPtPC8CLOyyundVxs6SmCcVUlPohOV4vjNArl3bvQ1Bt/He19xfVUjlPhnD+mxS1uk4OkDzpsTuPJdaAx7aXABmVspFRPo1QOsEmEk9MSAq1YeMIY6Gst3Y+V5ZF4FHvkZ/0xnNalkqePB/zKRYHk5BqVwKB7pL6NaUYVL+Iil9FJk45UyG54EMx6Olw/eS6EWt7jRsyAtZzlG6q8kPL1aqxpzi8qCwuSY+fWtMGlt2Juc7N1RmH3s3fNsGy40bf7gxfbi7InoVMQfQdWep9Tso+q9dqs0aZJaUbX6VPb/imm4lIOVvJwZO7gdqI75nEifGwtI4UBVYJDgnUDDlaBeJAiJD0GGlabuy3G94zgj3dV"
+ "sig": "M3cBRHI5v2GP2x8FIh+X1I3yshz5Tyt3U7VC7wk+Oz0+1M4ESBjxR4G7rMJJ8yo/3tFkx/rT6Qef8G1IyrenBHgRlCbhsZKCzP76kQLdF3YV+lzR//YAW+uYxsa8UIV8wp8PC8oqL/WPYlgqzmG8BQLCIWrasRZMpAwcTMTTg/bb0vm77dRtRzhUg5nm8lo3apa93g+Ki0BhLwlTpXDgjIDJMdbRSKQPcDyOmwDP286ug7XHv/J0A8QeVcQI802UFMECcJZrg9nRWy7BaENFxMNbEvTrKa1w9V6KWkJRyGfcOErT5XJ5E3AE6VpjtGFXyvMVDQwEvrdbsaCHSJFkQA2KrDXqmTra1Cr7HQH21BYNqRQC9eO+KYBnP0oEV97SZid69V7ypOZLkchaMDqm2wGyp0Shnrj/yx05Q2l/gvyfMeftiTszSAlPflZMLJFlB6V4/P7s85C9BdAqjcWpY3TU0v7uUt0cXrID3sS2/bSH1Wynp0avtCL6bAYQlwJh"
 }

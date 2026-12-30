@@ -1,47 +1,47 @@
 {
- "version": "1.0.41",
- "notes": "분석표를 만들면 이어서 후분석도 진행할지 물어보고 [예]를 누르면 바로 열립니다 · 해지할 보험은 회사 이름 앞에 ①②③ 번호가 붙고, 후분석 창과 고객 리포트도 같은 번호로 나옵니다 (이미 저장한 분석표는 후분석을 다시 저장하면 번호가 붙습니다)",
+ "version": "1.0.42",
+ "notes": "후분석을 저장하면 이어서 고객 리포트까지 만들 수 있습니다 · 부족한 보장을 아직 고르지 않았으면 리포트를 만들 때 고르는 창이 먼저 뜹니다 · 후분석이나 한마디를 고치면 리포트를 새로 만들지 묻고 최신 리포트만 남깁니다 (전 리포트는 휴지통에) · 결과 화면 단추를 하는 순서대로 묶었습니다 · 후분석 창에서 Tab을 누르면 아래 칸으로 내려갑니다",
  "files": [
   {
    "path": "매핑사전.xlsx",
-   "url": "files/1.0.41/매핑사전.xlsx",
+   "url": "files/1.0.42/매핑사전.xlsx",
    "sha256": "fa9a918737d01a8d50816a2dddc44fcf4939b06b9f7bab76a142f48b756facde",
    "size": 21932
   },
   {
    "path": "기본양식.xlsx",
-   "url": "files/1.0.41/기본양식.xlsx",
+   "url": "files/1.0.42/기본양식.xlsx",
    "sha256": "e91dcdc8845475abc3de9891d27655eae4a1b22e3f18bfb23601320fd6e367a5",
    "size": 832753
   },
   {
    "path": "app/gui.py",
-   "url": "files/1.0.41/app/gui.py",
-   "sha256": "426180a3e6550db81c2cb1b7f5429cad95529f31c315db1a0ccd1399d09530aa",
-   "size": 152779
+   "url": "files/1.0.42/app/gui.py",
+   "sha256": "4a8dc6254f2ca91a7f3b0d2cae07663e923bb56a490ad036c4ca5ffdf200670d",
+   "size": 159877
   },
   {
    "path": "app/autofill.py",
-   "url": "files/1.0.41/app/autofill.py",
+   "url": "files/1.0.42/app/autofill.py",
    "sha256": "bf2131f8eaaeac255d6df3ce6321cffc456fd94238eb52bbfa0254f42ba05fdb",
    "size": 132994
   },
   {
    "path": "app/xlsx_cells.py",
-   "url": "files/1.0.41/app/xlsx_cells.py",
+   "url": "files/1.0.42/app/xlsx_cells.py",
    "sha256": "eb2f2d164805772d4b4b6a061d86fa77879d4149625993323ac733683fae6593",
    "size": 41000
   },
   {
    "path": "app/updater.py",
-   "url": "files/1.0.41/app/updater.py",
+   "url": "files/1.0.42/app/updater.py",
    "sha256": "ab7e40a08bfa7dae843bc4e2aedbffb5eaf4d2b43a16fb08bab37e76b94b0865",
    "size": 13930
   },
   {
    "path": "app/version.py",
-   "url": "files/1.0.41/app/version.py",
-   "sha256": "054fe39b316fd8edcb83e874877ffd2676e264c75d625bcafa15fe491f95ca36",
+   "url": "files/1.0.42/app/version.py",
+   "sha256": "aec4d3bdf0c00c977d110ad96238e4515f3cc5e768e8f49261f717d6dbf6620a",
    "size": 641
   }
  ],
@@ -106,13 +106,13 @@
  "modules": [
   {
    "path": "app/account.py",
-   "url": "files/1.0.41/app/account.py",
+   "url": "files/1.0.42/app/account.py",
    "sha256": "e74d9dfc8ced3feb4db44511f3771db23d740b1374c81ead2235c7385e6d7b00",
    "size": 52371
   },
   {
    "path": "app/server_config.json",
-   "url": "files/1.0.41/app/server_config.json",
+   "url": "files/1.0.42/app/server_config.json",
    "sha256": "7c574f889d569c80c8e2ac1ee1a85d975f7d188a6be1977f2406e8ee5246ec09",
    "size": 231
   }
@@ -120,13 +120,13 @@
  "extras": [
   {
    "path": "app/new_design.py",
-   "url": "files/1.0.41/app/new_design.py",
+   "url": "files/1.0.42/app/new_design.py",
    "sha256": "af3225e4f8f692b54753f18eb416f10499133fb6dd368cba3cbe40c27bc8dd3a",
    "size": 38495
   },
   {
    "path": "새디자인양식.xlsx",
-   "url": "files/1.0.41/새디자인양식.xlsx",
+   "url": "files/1.0.42/새디자인양식.xlsx",
    "sha256": "49b1454bab2cbabf9ab7c4d6a006227f77af42060c664b208f4d734a795c11b7",
    "size": 44245
   }
@@ -134,35 +134,35 @@
  "addons": [
   {
    "path": "최종양식.xlsx",
-   "url": "files/1.0.41/최종양식.xlsx",
+   "url": "files/1.0.42/최종양식.xlsx",
    "sha256": "294f8c0e8b01f84f21d6886dae5ac0eae535710e23593e779700f538afedd02b",
    "size": 726589
   },
   {
    "path": "app/customer_report.py",
-   "url": "files/1.0.41/app/customer_report.py",
-   "sha256": "a02b867fd6f0732b10907b9cc6cd63c9fc762a674b3f1d3f6977608b92d665f5",
-   "size": 67752
+   "url": "files/1.0.42/app/customer_report.py",
+   "sha256": "0b2a2c2508c594e1bb65c8873a711873c4f82dfcb94780e82f629d0986941f79",
+   "size": 68127
   },
   {
    "path": "app/preview_old.png",
-   "url": "files/1.0.41/app/preview_old.png",
+   "url": "files/1.0.42/app/preview_old.png",
    "sha256": "4c50bd352d362619b14decbf67ef9d00b9d34ef6a33f44e77b1c59cdc283adaa",
    "size": 80529
   },
   {
    "path": "app/preview_new.png",
-   "url": "files/1.0.41/app/preview_new.png",
+   "url": "files/1.0.42/app/preview_new.png",
    "sha256": "34b47504ace2b47735c8201269451c5629f6641b0d77d4e76d5c767fa1725a56",
    "size": 135389
   },
   {
    "path": "app/preview_final.png",
-   "url": "files/1.0.41/app/preview_final.png",
+   "url": "files/1.0.42/app/preview_final.png",
    "sha256": "0c23e3bb221dfb0596246c317f922ce21eb5d2b6e8f0735d8d03461031e5d528",
    "size": 57399
   }
  ],
  "full": "download/보장분석자동기입.zip",
- "sig": "XrYS43vLYIAJVRXSkxmyBoq68j6kwz6fGzukqHZnyFOic9JgoRqz65WY2SyVfxDikWa3PRgtmo6Mn8I4XhFnXQ5xiNFZReKoZrSz1W6lZ0/ckl1OHgBuUhVGBPjabIasBqZ5ok+uaURRXNxG/mXd9UZ5suhcG15hd0bq2WDN+ew/Cis2ijcepiSAIomDFd+iAXYaiI5mlP2J85udx8R+1h7mVWP2yCw1W0o0jGFZggef8Qq481DSjztljDIKkyBVtg3niyLaVkGYao/voMoEE0FC1RLoLPmnEVdjdAtEKFbkWdQ2XTBITZK7hKwVDiE1W3dcBonrIcVbfiXbGrIllXo6nSxgbFm+ptVTEokK5ydFXQRVyltzjbIk1auEydSAatzLd54sJ86HDYFTdOlMQpQ6YLVk3CJFuXXKde8cpC17Y2gTUyIfNb/tLVaWeokrRBA/SupOlmEwy+tsm6GyYi5upLlME5Dq0667AHaEhIaNyL6Xpz2xVLTFIzfqzCVK"
+ "sig": "JqBQ0sBpBPkE+Os2AtTrbMBw9VmIcaoGeQhKUe/srGaIW+Q7E+E+n1faSkEeN7x0Ess1+GdFLf9qChqZ3cm16Ij4DpsDtuApgGIwpt8zu8PiYy32SVs0ROv2kkQL1H7qNFuLId2w69es/OrVSkUvpXwGuphpMvYQ/ilyL6UGU747gEB/mhXQbOlh/3bRwgFtZhCnu+AipbYLV1Kfua5c7qmGTNOWnGHMWgDoFyMqfars4OjAg+0LLSPCOOrkQ82nhUYHdPidFJL0UBAjdTgu7qpi6BUvZniBIQeZHBn4gj62rE64WMv+Kt95jWsyDw8OZFi2lABTGknGi6P5LRXigq7PWXrZQIYmiYvxJiqEXmDvefqU7TJp7OpKZO0Znzi2itBd3fyhwOPbrpYXuDnSuZdu8lcUi7kSedT+LZCtDZxBsCeNwPASIMN00DmeFJG5jTqc8xSPaxu3iXGGkzb8XiwJXySLXDzOyWe9LQ8DHG19kLhbWxVbTFzwSoCGnkOI"
 }
